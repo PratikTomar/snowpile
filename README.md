@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="winterfx: let it snow on your actual website" width="100%">
+  <img src="assets/banner.svg" alt="snowpile: let it snow on your actual website" width="100%">
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@ Physics winter effects for the web, React and your terminal. Snow lands on your 
 ![Snow piling up on a heading, then melting under the cursor](assets/snow.gif)
 
 ```sh
-npx winterfx snow --text "Happy 2027"
+npx snowpile snow --text "Happy 2027"
 ```
 
 - **Zero dependencies.** Snow alone is about 5.5 kB brotli, and all eight effects together are about 14 kB. Each effect tree-shakes on its own.
@@ -36,7 +36,7 @@ npx winterfx snow --text "Happy 2027"
 ### Script tag (any site, no build)
 
 ```html
-<script src="https://unpkg.com/winterfx@0.2.0/dist/winterfx.global.js"
+<script src="https://unpkg.com/snowpile@0.2.0/dist/snowpile.global.js"
         data-effects="snow,lights" defer></script>
 ```
 
@@ -49,13 +49,13 @@ The tag above loads a file from unpkg, a public CDN. Subresource Integrity (SRI)
 2. Make the fingerprint:
 
    ```sh
-   curl -sL https://unpkg.com/winterfx@0.2.0/dist/winterfx.global.js | openssl dgst -sha384 -binary | openssl base64 -A
+   curl -sL https://unpkg.com/snowpile@0.2.0/dist/snowpile.global.js | openssl dgst -sha384 -binary | openssl base64 -A
    ```
 
 3. Add it to the tag, after `sha384-`:
 
    ```html
-   <script src="https://unpkg.com/winterfx@0.2.0/dist/winterfx.global.js"
+   <script src="https://unpkg.com/snowpile@0.2.0/dist/snowpile.global.js"
            integrity="sha384-PASTE_THE_HASH_HERE" crossorigin="anonymous"
            data-effects="snow,lights" defer></script>
    ```
@@ -73,11 +73,11 @@ You can skip all of this while trying the library out.
 ### npm
 
 ```sh
-npm i winterfx
+npm i snowpile
 ```
 
 ```js
-import { snow, lights } from 'winterfx'
+import { snow, lights } from 'snowpile'
 
 const s = snow({ accumulate: 'h1, button, .card' })
 lights({ target: 'nav' })
@@ -90,7 +90,7 @@ s.destroy() // remove the effect
 
 ```tsx
 'use client'
-import { Snow, Lights, Icicles, Fireplace, Countdown } from 'winterfx/react'
+import { Snow, Lights, Icicles, Fireplace, Countdown } from 'snowpile/react'
 
 export function Winter() {
   return (
@@ -111,13 +111,13 @@ export function Winter() {
 <img src="assets/terminal.png" alt="Pixel snow settling on Happy 2027 in a terminal" width="600">
 
 ```sh
-npx winterfx                         # snow with a seasonal greeting
-npx winterfx snow --text "Ship it"   # snow piles up on your text, space shakes it off
-npx winterfx fire                    # a cozy pixel fireplace
-npx winterfx fireworks               # fireworks over a sleeping city
-npx winterfx countdown --demo        # snowy countdown, 10 seconds to midnight
-npx winterfx lights                  # string lights over the snow
-npx winterfx sweater --name Ada      # print an ugly sweater with your name knitted in
+npx snowpile                         # snow with a seasonal greeting
+npx snowpile snow --text "Ship it"   # snow piles up on your text, space shakes it off
+npx snowpile fire                    # a cozy pixel fireplace
+npx snowpile fireworks               # fireworks over a sleeping city
+npx snowpile countdown --demo        # snowy countdown, 10 seconds to midnight
+npx snowpile lights                  # string lights over the snow
+npx snowpile sweater --name Ada      # print an ugly sweater with your name knitted in
 ```
 
 It uses half-block truecolor pixels, falls back to 256 colours, and supports keys: `←/→` wind, `space` shake, stoke or launch, `f` fireworks, `q` quit. `--snapshot 6` prints a single frame, which works for READMEs and screenshots.
@@ -126,7 +126,7 @@ It uses half-block truecolor pixels, falls back to 256 colours, and supports key
 
 ```sh
 /plugin marketplace add PratikTomar/winterfx
-/plugin install winterfx@winterfx
+/plugin install snowpile@snowpile
 ```
 
 Then ask for something like *"add snow that piles up on my headings, and lights under the nav"*. The skill finds your framework and wires the effect in.
@@ -198,8 +198,8 @@ There are fifteen components in four groups. Each one reads as finished with CSS
 **HTML and CSS, in any stack:**
 
 ```js
-import 'winterfx/ui.css'            // or let enhance() inject the styles
-import { enhance } from 'winterfx/ui'
+import 'snowpile/ui.css'            // or let enhance() inject the styles
+import { enhance } from 'snowpile/ui'
 enhance()                           // brings every .wfx-* element to life, now and later
 ```
 
@@ -212,7 +212,7 @@ enhance()                           // brings every .wfx-* element to life, now 
 **React:**
 
 ```jsx
-import { FrostedGlass, FrozenButton, GiftBox, SnowGlobe, OrnamentToggle } from 'winterfx/react'
+import { FrostedGlass, FrozenButton, GiftBox, SnowGlobe, OrnamentToggle } from 'snowpile/react'
 
 <FrostedGlass variant="dark" frostEdge wipe>…</FrostedGlass>
 <FrozenButton onShatter={() => confetti()}>Break the ice</FrozenButton>
@@ -220,31 +220,31 @@ import { FrostedGlass, FrozenButton, GiftBox, SnowGlobe, OrnamentToggle } from '
 <SnowGlobe size={220}><Cabin /></SnowGlobe>
 ```
 
-The components are safe for server rendering. Styles are injected on first mount unless `winterfx/ui.css` is already loaded. Refs expose `open()`, `reveal()`, `shake()` and `shatter()`.
+The components are safe for server rendering. Styles are injected on first mount unless `snowpile/ui.css` is already loaded. Refs expose `open()`, `reveal()`, `shake()` and `shatter()`.
 
 **Custom elements:**
 
 ```html
-<script src="https://unpkg.com/winterfx/dist/winterfx-ui.global.js"></script>
+<script src="https://unpkg.com/snowpile/dist/snowpile-ui.global.js"></script>
 <wfx-gift paper="#1f5c3a">…</wfx-gift>
 <wfx-globe size="220">…</wfx-globe>
 <wfx-toggle name="lights" checked></wfx-toggle>
 ```
 
-They use light DOM rather than shadow DOM, so your CSS reaches inside them. With a bundler, `import 'winterfx/elements'` registers them.
+They use light DOM rather than shadow DOM, so your CSS reaches inside them. With a bundler, `import 'snowpile/elements'` registers them.
 
 **Tailwind (v3 and v4):**
 
 ```css
-@plugin "winterfx/tailwind";               /* v4 */
+@plugin "snowpile/tailwind";               /* v4 */
 ```
 ```js
-plugins: [require('winterfx/tailwind')]    // v3
+plugins: [require('snowpile/tailwind')]    // v3
 ```
 
 This adds every `wfx-*` class plus `frost-blur-{sm,md,lg,xl}`, `knit-{palette}`, `candy-stripes`, `snowcap`, `icy-border` and the colours `ice-50…700`, `snow`, `candy`, `pine` and `tinsel`.
 
-Size: one behaviour such as `gift` is under 2 kB brotli. Everything in `winterfx/ui`, including the inlined stylesheet, is about 18 kB, and `ui.css` alone is about 5.5 kB.
+Size: one behaviour such as `gift` is under 2 kB brotli. Everything in `snowpile/ui`, including the inlined stylesheet, is about 18 kB, and `ui.css` alone is about 5.5 kB.
 
 ## How it works
 

@@ -2,11 +2,11 @@ import { PixelBuffer } from '../src/term/buffer';
 import { type Key, type Scene, type SceneName, SCENES } from '../src/term/scenes';
 
 const TABS: { name: SceneName; cmd: string; opts: Record<string, unknown> }[] = [
-  { name: 'snow', cmd: 'npx winterfx snow --text "Happy 2027"', opts: { text: 'Happy 2027' } },
-  { name: 'fire', cmd: 'npx winterfx fire', opts: {} },
-  { name: 'fireworks', cmd: 'npx winterfx fireworks', opts: {} },
-  { name: 'countdown', cmd: 'npx winterfx countdown --demo', opts: { demo: true } },
-  { name: 'lights', cmd: 'npx winterfx lights', opts: {} },
+  { name: 'snow', cmd: 'npx snowpile snow --text "Happy 2027"', opts: { text: 'Happy 2027' } },
+  { name: 'fire', cmd: 'npx snowpile fire', opts: {} },
+  { name: 'fireworks', cmd: 'npx snowpile fireworks', opts: {} },
+  { name: 'countdown', cmd: 'npx snowpile countdown --demo', opts: { demo: true } },
+  { name: 'lights', cmd: 'npx snowpile lights', opts: {} },
 ];
 
 /** Run the real terminal scenes in the page, drawing each half-block pixel as a canvas pixel. */

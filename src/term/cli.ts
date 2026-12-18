@@ -6,10 +6,10 @@ import { type Key, type Scene, type SceneName, type SceneOptions, SCENES, greeti
 const VERSION = '0.2.0';
 
 const HELP = `
-  \x1b[1mwinterfx\x1b[0m ❄  cozy winter effects for your terminal
+  \x1b[1msnowpile\x1b[0m ❄  cozy winter effects for your terminal
 
   \x1b[1mUsage\x1b[0m
-    npx winterfx [scene] [options]
+    npx snowpile [scene] [options]
 
   \x1b[1mScenes\x1b[0m
     snow        snow that piles up on your text and on the trees (default)
@@ -168,7 +168,7 @@ export async function main(argv = process.argv.slice(2)) {
     last = now;
     scene.step(dt);
     scene.draw(buf);
-    const hint = ` ❄ winterfx ${name} · ${scene.hint} `;
+    const hint = ` ❄ snowpile ${name} · ${scene.hint} `;
     let frame = enc.frame(buf);
     frame += `\x1b[${rows};1H\x1b[0m\x1b[2m${hint.slice(0, cols).padEnd(cols)}\x1b[0m`;
     out.write(frame);

@@ -1,5 +1,5 @@
 {
-  "name": "winterfx",
+  "name": "snowpile",
   "version": "0.2.0",
   "description": "Physics winter effects and winter UI components for your website, React app and terminal. Snow that piles up on your actual page, icicles, string lights, fire, fireworks, plus frosted glass, knit cards, frozen buttons, gift boxes and snow globes.",
   "keywords": [
@@ -32,14 +32,14 @@
     "*.css",
     "./dist/elements.js",
     "./dist/elements.cjs",
-    "./dist/winterfx.global.js",
-    "./dist/winterfx-ui.global.js"
+    "./dist/snowpile.global.js",
+    "./dist/snowpile-ui.global.js"
   ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "unpkg": "./dist/winterfx.global.js",
-  "jsdelivr": "./dist/winterfx.global.js",
+  "unpkg": "./dist/snowpile.global.js",
+  "jsdelivr": "./dist/snowpile.global.js",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -67,12 +67,12 @@
       "import": "./dist/tailwind.js",
       "require": "./dist/tailwind.cjs"
     },
-    "./global": "./dist/winterfx.global.js",
-    "./ui.global": "./dist/winterfx-ui.global.js",
+    "./global": "./dist/snowpile.global.js",
+    "./ui.global": "./dist/snowpile-ui.global.js",
     "./package.json": "./package.json"
   },
   "bin": {
-    "winterfx": "./dist/cli.js"
+    "snowpile": "./dist/cli.js"
   },
   "files": [
     "dist",

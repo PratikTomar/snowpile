@@ -2,7 +2,7 @@
  * React wrappers for the Winter UI components. Each renders the native element
  * with its `wfx-*` class (so server HTML is already styled when `ui.css` is
  * loaded) and starts the live behaviour after mount. Styles are injected on
- * first use if `winterfx/ui.css` is not on the page.
+ * first use if `snowpile/ui.css` is not on the page.
  */
 import * as React from 'react';
 import {

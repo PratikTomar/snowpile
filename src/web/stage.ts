@@ -52,7 +52,7 @@ export function getStage(): Stage {
   if (stage) return stage;
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
-  canvas.dataset.winterfx = '';
+  canvas.dataset.snowpile = '';
   Object.assign(canvas.style, {
     position: 'fixed',
     inset: '0',

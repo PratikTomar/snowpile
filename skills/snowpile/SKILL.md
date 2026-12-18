@@ -1,11 +1,11 @@
 ---
-name: winterfx
-description: Add seasonal winter effects to a project with the winterfx package. Use when the user wants snow, snow piling up on headings or buttons, icicles, Christmas or string lights, a fireplace, frost, fireworks, a New Year countdown, or an ugly-sweater pattern on their website, React or Next.js app, or in their terminal. Also use to write a new winterfx effect.
+name: snowpile
+description: Add seasonal winter effects and winter UI components to a project with the snowpile package. Use when the user wants snow, snow piling up on headings or buttons, icicles, Christmas or string lights, a fireplace, frost, fireworks, a New Year countdown, an ugly-sweater pattern, frosted glass, knit cards, frozen or snow-capped buttons, icy borders, a gift box or scratch-off coupon reveal, a snow globe, or any Christmas or holiday theming on their website, React or Next.js app, or in their terminal. Also use to write a new snowpile effect.
 ---
 
-# winterfx
+# snowpile
 
-`winterfx` is a dependency-free package of physics winter effects. Every web effect draws on one shared, click-through canvas (`pointer-events: none`, `aria-hidden`), pauses with the tab, and slows down under `prefers-reduced-motion`. All effects are safe to import during server rendering.
+`snowpile` is a dependency-free package of physics winter effects and winter UI components. Every web effect draws on one shared, click-through canvas (`pointer-events: none`, `aria-hidden`), pauses with the tab, and slows down under `prefers-reduced-motion`. All effects are safe to import during server rendering.
 
 ## 1. Detect the stack, then wire it in
 
@@ -13,17 +13,17 @@ Read `package.json` and the entry files first. Match the user's framework and do
 
 | Stack | Do this |
 |---|---|
-| Plain HTML or no build step | Add `<script src="https://unpkg.com/winterfx@VERSION" data-effects="snow,lights" defer></script>` before `</body>`. Pin the version. |
-| Any bundler (Vite, webpack, Astro islands, Svelte, Vue) | `npm i winterfx`, then call the functions once on the client (in `onMount`/`mounted`, or a client-only script). |
-| React / Next.js | `npm i winterfx`, then render the components from `winterfx/react`. In the Next.js App Router, put them in a `'use client'` file and render it once in the root layout. |
-| Terminal / CLI tools | `npx winterfx snow --text "..."`. For a Node CLI, they can spawn it or print `npx winterfx sweater --name X`. |
+| Plain HTML or no build step | Add `<script src="https://unpkg.com/snowpile@0.2.0" data-effects="snow,lights" defer></script>` before `</body>`. Pin the version. |
+| Any bundler (Vite, webpack, Astro islands, Svelte, Vue) | `npm i snowpile`, then call the functions once on the client (in `onMount`/`mounted`, or a client-only script). |
+| React / Next.js | `npm i snowpile`, then render the components from `snowpile/react`. In the Next.js App Router, put them in a `'use client'` file and render it once in the root layout. |
+| Terminal / CLI tools | `npx snowpile snow --text "..."`. For a Node CLI, they can spawn it or print `npx snowpile sweater --name X`. |
 
-Always keep effects opt-in and easy to remove. Prefer one `winter({...})` call or one `<WinterFX />` client component over code scattered across files.
+Always keep effects opt-in and easy to remove. Prefer one `winter({...})` call or one `<Snowpile />` client component over code scattered across files.
 
 ## 2. API cheat sheet
 
 ```js
-import { snow, icicles, lights, fireplace, fireworks, frost, countdown, sweater, winter } from 'winterfx'
+import { snow, icicles, lights, fireplace, fireworks, frost, countdown, sweater, winter } from 'snowpile'
 
 snow({ accumulate: 'h1, h2, button, [data-winter-catch]', density: 200, wind: 0, rate: 1, ground: false })
 icicles({ target: 'nav, header' })          // grow under elements, click to snap
@@ -32,7 +32,7 @@ fireplace({ target: 'footer', logs: true }) // no target = along the bottom of t
 fireworks({ click: true, auto: 0 })         // handle.launch(x, y), handle.finale(seconds)
 frost({ wipe: 'hover' })                    // ice creeps in from the edges, the cursor wipes it
 countdown({ target: '#clock' })             // to the next local 1 January, then a fireworks finale
-sweater('.card', { text: 'HO HO', palette: 'nordic' })   // returns a restore() function
+const worn = sweater('.card', { text: 'HO HO', palette: 'nordic' }) // worn.update(opts) re-knits, worn() restores
 winter({ snow: true, lights: true, icicles: { target: 'nav' } })
 ```
 
@@ -44,7 +44,7 @@ React:
 
 ```tsx
 'use client'
-import { Snow, Lights, Icicles, Fireplace, Fireworks, Countdown, Frost, Sweater } from 'winterfx/react'
+import { Snow, Lights, Icicles, Fireplace, Fireworks, Countdown, Frost, Sweater } from 'snowpile/react'
 
 <Snow accumulate="h1, .card" />
 <Icicles><nav>…</nav></Icicles>
@@ -54,13 +54,15 @@ import { Snow, Lights, Icicles, Fireplace, Fireworks, Countdown, Frost, Sweater 
 
 Effects re-start only when their serialisable props change. A `ref` on `<Snow>` and `<Fireworks>` gives you the handle.
 
-## 2b. Winter UI components (`winterfx/ui`)
+Terminal commands: `npx snowpile` followed by `snow`, `fire`, `fireworks`, `countdown`, `lights` or `sweater`. Useful flags: `--text "..."`, `--name Ada`, `--palette candy`, `--demo`, and `--snapshot 6` to print one frame.
+
+## 2b. Winter UI components (`snowpile/ui`)
 
 Prefer these to hand-written festive CSS. Add the class to a native element and the CSS does the rest. `enhance()` adds the live parts.
 
-- In a plain site: `import 'winterfx/ui.css'; import { enhance } from 'winterfx/ui'; enhance()`. With a script tag, use `dist/winterfx-ui.global.js` and the `<wfx-*>` elements.
-- In React: `FrostedGlass`, `KnitCard`, `IceSlab`, `FrozenButton`, `OrnamentToggle`, `CandyProgress`, `CandySlider`, `KnitInput`, `IcyBorder`, `SnowCap`, `WinterDivider`, `LightsBorder`, `GiftBox`, `ScratchFrost` and `SnowGlobe`, all from `winterfx/react`.
-- With Tailwind: `@plugin "winterfx/tailwind";` (v4) or `plugins: [require('winterfx/tailwind')]` (v3). This adds `wfx-*` plus `frost-blur-*`, `knit-{palette}`, `candy-stripes`, `snowcap` and `icy-border`.
+- In a plain site: `import 'snowpile/ui.css'; import { enhance } from 'snowpile/ui'; enhance()`. With a script tag, add `<script src="https://unpkg.com/snowpile@0.2.0/dist/snowpile-ui.global.js"></script>` and use the `<wfx-*>` elements. With a bundler, `import 'snowpile/elements'` registers them.
+- In React: `FrostedGlass`, `KnitCard`, `IceSlab`, `FrozenButton`, `OrnamentToggle`, `CandyProgress`, `CandySlider`, `KnitInput`, `IcyBorder`, `SnowCap`, `WinterDivider`, `LightsBorder`, `GiftBox`, `ScratchFrost` and `SnowGlobe`, all from `snowpile/react`.
+- With Tailwind: `@plugin "snowpile/tailwind";` (v4) or `plugins: [require('snowpile/tailwind')]` (v3). This adds `wfx-*` plus `frost-blur-*`, `knit-{palette}`, `candy-stripes`, `snowcap` and `icy-border`.
 - Classes: `wfx-glass[--dark|--light]` (`data-frost-edge`, `data-wipe`), `wfx-knit` (`data-palette`, `data-pattern="fairisle"`), `wfx-ice`, `wfx-frozen` (a button), `wfx-toggle` (checkbox), `wfx-progress`, `wfx-slider`, `wfx-input`, `wfx-icy`, `wfx-snowcap`, `wfx-divider[--candy|--icicle]` (hr), `wfx-lights[--bottom]`, `wfx-gift`, `wfx-scratch` and `wfx-globe`.
 - Events: `wfx:crack`, `wfx:shatter`, `wfx:open` and `wfx:reveal`.
 - Keep controls native, so labels and forms keep working. Use `wfx-glass--light` on light pages.

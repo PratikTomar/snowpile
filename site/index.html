@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>winterfx: let it snow on your actual website</title>
+    <title>snowpile: let it snow on your actual website</title>
     <meta name="description" content="Physics winter effects for the web, React and your terminal. Snow that piles up on your headings, icicles, string lights, a crackling fire, fireworks and a New Year countdown." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,7 +13,7 @@
   </head>
   <body>
     <nav class="nav" id="nav">
-      <a class="brand" href="#top">winter<span>fx</span></a>
+      <a class="brand" href="#top">snow<span>pile</span></a>
       <div class="links">
         <a href="#effects">Effects</a>
         <a href="#ui">UI</a>
@@ -25,14 +25,14 @@
     </nav>
 
     <header class="hero" id="top">
-      <p class="eyebrow">winterfx · physics winter effects</p>
+      <p class="eyebrow">snowpile · physics winter effects</p>
       <h1 id="hero-title">Let it snow on your <em>actual</em> website.</h1>
       <p class="lede">
         Snow that lands on your headings and buttons and piles up. Your cursor melts it, and a click knocks it off. There are also icicles, string lights, a crackling fire, frost and fireworks. It works on the web, in React and in your terminal.
       </p>
       <div class="cta">
-        <button class="btn primary" data-copy="npm i winterfx">npm i winterfx <span class="copy">copy</span></button>
-        <button class="btn" data-copy="npx winterfx">npx winterfx <span class="copy">copy</span></button>
+        <button class="btn primary" data-copy="npm i snowpile">npm i snowpile <span class="copy">copy</span></button>
+        <button class="btn" data-copy="npx snowpile">npx snowpile <span class="copy">copy</span></button>
       </div>
       <p class="hint">Hover the heading to melt the snow. Click it to knock the snow off.</p>
     </header>
@@ -40,18 +40,18 @@
     <section class="install" id="install">
       <article class="code-card" data-winter-catch>
         <h3>Script tag</h3>
-        <pre><code>&lt;script src="https://unpkg.com/winterfx"
+        <pre><code>&lt;script src="https://unpkg.com/snowpile"
   data-effects="snow,lights"&gt;&lt;/script&gt;</code></pre>
       </article>
       <article class="code-card" data-winter-catch>
         <h3>JavaScript</h3>
-        <pre><code>import { snow } from 'winterfx'
+        <pre><code>import { snow } from 'snowpile'
 
 snow({ accumulate: 'h1, button' })</code></pre>
       </article>
       <article class="code-card" data-winter-catch>
         <h3>React</h3>
-        <pre><code>import { Snow } from 'winterfx/react'
+        <pre><code>import { Snow } from 'snowpile/react'
 
 &lt;Snow accumulate="h1, .card" /&gt;</code></pre>
       </article>
@@ -76,17 +76,17 @@ snow({ accumulate: 'h1, button' })</code></pre>
         </div>
       </div>
       <div class="ui-install">
-        <code>import 'winterfx/ui.css'</code>
-        <code>import { enhance } from 'winterfx/ui'</code>
-        <code>import 'winterfx/elements'</code>
-        <code>@plugin "winterfx/tailwind";</code>
+        <code>import 'snowpile/ui.css'</code>
+        <code>import { enhance } from 'snowpile/ui'</code>
+        <code>import 'snowpile/elements'</code>
+        <code>@plugin "snowpile/tailwind";</code>
       </div>
       <div class="ui-grid" id="ui-grid"></div>
     </section>
 
     <section class="terminal-sec" id="terminal">
       <h2>…and in your terminal.</h2>
-      <p class="sub">The same physics, drawn with half-block pixels in truecolor. Try <code>npx winterfx snow --text "Happy 2027"</code>.</p>
+      <p class="sub">The same physics, drawn with half-block pixels in truecolor. Try <code>npx snowpile snow --text "Happy 2027"</code>.</p>
       <div class="term" data-winter-catch>
         <div class="term-bar">
           <i></i><i></i><i></i>
@@ -100,7 +100,7 @@ snow({ accumulate: 'h1, button' })</code></pre>
     <section class="sweater-sec" id="sweater">
       <div class="sweater-copy">
         <h2>Knit your name into a sweater.</h2>
-        <p class="sub">A fair-isle pattern generator that you control with a seed. You can use it as a background, export it as a PNG, or print it in your terminal with <code>npx winterfx sweater --name you</code>.</p>
+        <p class="sub">A fair-isle pattern generator that you control with a seed. You can use it as a background, export it as a PNG, or print it in your terminal with <code>npx snowpile sweater --name you</code>.</p>
         <label class="field">Name <input id="sw-name" maxlength="14" value="Merry" /></label>
         <div class="row" id="sw-palettes"></div>
         <div class="row">

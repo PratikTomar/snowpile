@@ -1,4 +1,4 @@
-/** Side-effect entry: `import 'winterfx/elements'` registers every `<wfx-*>` element. */
+/** Side-effect entry: `import 'snowpile/elements'` registers every `<wfx-*>` element. */
 import { defineElements } from './define';
 
 defineElements();

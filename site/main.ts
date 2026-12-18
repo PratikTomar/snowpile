@@ -204,7 +204,7 @@ $('#sw-shuffle').addEventListener('click', () => {
 });
 $('#sw-download').addEventListener('click', () => {
   const a = document.createElement('a');
-  a.download = `sweater-${(swName.value || 'winterfx').toLowerCase()}.png`;
+  a.download = `sweater-${(swName.value || 'snowpile').toLowerCase()}.png`;
   a.href = swCanvas.toDataURL('image/png');
   a.click();
 });

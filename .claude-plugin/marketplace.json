@@ -1,11 +1,12 @@
 {
-  "name": "winterfx",
+  "name": "snowpile",
+  "description": "Winter effects and UI components from snowpile.",
   "owner": { "name": "Pratik Tomar" },
   "plugins": [
     {
-      "name": "winterfx",
+      "name": "snowpile",
       "source": "./",
-      "description": "Physics winter effects for websites, React apps and terminals."
+      "description": "Physics winter effects and winter UI components for websites, React apps and terminals."
     }
   ]
 }

@@ -22,11 +22,11 @@ export default defineConfig([
     // ui.css is generated from the same style objects the JS injects.
     async onSuccess() {
       const mod = await import(`${pathToFileURL(resolve('dist/ui.js')).href}?t=${Date.now()}`);
-      writeFileSync('dist/ui.css', `/* winterfx winter UI */\n${mod.cssText()}`);
+      writeFileSync('dist/ui.css', `/* snowpile winter UI */\n${mod.cssText()}`);
     },
   },
   {
-    // Own build so CommonJS `require('winterfx/tailwind')` returns the plugin itself.
+    // Own build so CommonJS `require('snowpile/tailwind')` returns the plugin itself.
     entry: { tailwind: 'src/ui/tailwind.ts' },
     format: ['esm', 'cjs'],
     cjsInterop: true,
@@ -34,17 +34,17 @@ export default defineConfig([
     target: 'es2020',
   },
   {
-    entry: { 'winterfx.global': 'src/global.ts' },
+    entry: { 'snowpile.global': 'src/global.ts' },
     format: ['iife'],
-    globalName: 'WinterFX',
+    globalName: 'Snowpile',
     minify: true,
     target: 'es2019',
     outExtension: () => ({ js: '.js' }),
   },
   {
-    entry: { 'winterfx-ui.global': 'src/ui/global.ts' },
+    entry: { 'snowpile-ui.global': 'src/ui/global.ts' },
     format: ['iife'],
-    globalName: 'WinterUI',
+    globalName: 'SnowpileUI',
     minify: true,
     target: 'es2019',
     outExtension: () => ({ js: '.js' }),

@@ -50,7 +50,7 @@ export function countdown(opts: CountdownOptions = {}): CountdownHandle {
         fx.finale(opts.finale ?? 10);
       }
       opts.onZero?.();
-      window.dispatchEvent(new CustomEvent('winterfx:zero', { detail: { target } }));
+      window.dispatchEvent(new CustomEvent('snowpile:zero', { detail: { target } }));
       return;
     }
     const text = fmt(r);

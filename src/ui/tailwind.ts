@@ -2,8 +2,8 @@
  * Tailwind CSS plugin (v3 and v4). No dependency on tailwindcss: it exports
  * the `{ handler, config }` shape that `plugin()` would produce.
  *
- *   v4:  @plugin "winterfx/tailwind";
- *   v3:  plugins: [require('winterfx/tailwind')]
+ *   v4:  @plugin "snowpile/tailwind";
+ *   v3:  plugins: [require('snowpile/tailwind')]
  *
  * Adds every `wfx-*` component class (from the same source as `ui.css`) plus
  * utilities: `frost-blur-{sm,md,lg}`, `knit-{palette}`, `candy-stripes`,
@@ -88,7 +88,7 @@ const config = {
   },
 };
 
-/** Options form: `plugins: [winter({ utilities: false })]` or `@plugin "winterfx/tailwind" { utilities: false; }`. */
+/** Options form: `plugins: [winter({ utilities: false })]` or `@plugin "snowpile/tailwind" { utilities: false; }`. */
 function winter(options: WinterTailwindOptions = {}) {
   return { handler: handler(options), config };
 }
