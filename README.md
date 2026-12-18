@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://snowpile.vercel.app/"><b>▶ Live demo</b></a>
+</p>
+
+<p align="center">
   <a href="#install">Install</a> ·
   <a href="#effects">Effects</a> ·
   <a href="#winter-ui">Winter UI</a> ·
@@ -36,7 +40,7 @@ npx snowpile snow --text "Happy 2027"
 ### Script tag (any site, no build)
 
 ```html
-<script src="https://unpkg.com/snowpile@0.2.0/dist/snowpile.global.js"
+<script src="https://unpkg.com/snowpile@0.2.1/dist/snowpile.global.js"
         data-effects="snow,lights" defer></script>
 ```
 
@@ -45,17 +49,17 @@ npx snowpile snow --text "Happy 2027"
 
 The tag above loads a file from unpkg, a public CDN. Subresource Integrity (SRI) makes the browser check that file against a fingerprint and refuse to run it if even one byte differs.
 
-1. Keep the exact version in the URL (`@0.2.0`), so the file never changes.
+1. Keep the exact version in the URL (`@0.2.1`), so the file never changes.
 2. Make the fingerprint:
 
    ```sh
-   curl -sL https://unpkg.com/snowpile@0.2.0/dist/snowpile.global.js | openssl dgst -sha384 -binary | openssl base64 -A
+   curl -sL https://unpkg.com/snowpile@0.2.1/dist/snowpile.global.js | openssl dgst -sha384 -binary | openssl base64 -A
    ```
 
 3. Add it to the tag, after `sha384-`:
 
    ```html
-   <script src="https://unpkg.com/snowpile@0.2.0/dist/snowpile.global.js"
+   <script src="https://unpkg.com/snowpile@0.2.1/dist/snowpile.global.js"
            integrity="sha384-PASTE_THE_HASH_HERE" crossorigin="anonymous"
            data-effects="snow,lights" defer></script>
    ```
@@ -125,7 +129,7 @@ It uses half-block truecolor pixels, falls back to 256 colours, and supports key
 ### Claude Code
 
 ```sh
-/plugin marketplace add PratikTomar/winterfx
+/plugin marketplace add PratikTomar/snowpile
 /plugin install snowpile@snowpile
 ```
 

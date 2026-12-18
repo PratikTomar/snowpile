@@ -1,11 +1,12 @@
 {
   "name": "snowpile",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Add physics winter effects (snow that piles up on your page, icicles, string lights, fire, frost, fireworks, a New Year countdown, knitted sweaters) and winter UI components (frosted glass, knit cards, frozen buttons, gift boxes, snow globes) to any website, React app or terminal.",
   "keywords": ["winter", "snow", "christmas", "new-year", "effects", "canvas", "react", "ui", "components", "tailwind"],
   "license": "MIT",
   "author": {
     "name": "Pratik Tomar"
   },
-  "repository": "https://github.com/PratikTomar/winterfx"
+  "homepage": "https://snowpile.vercel.app/",
+  "repository": "https://github.com/PratikTomar/snowpile"
 }
