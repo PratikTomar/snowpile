@@ -1,0 +1,141 @@
+{
+  "name": "winterfx",
+  "version": "0.1.0",
+  "description": "Physics winter effects and winter UI components for your website, React app and terminal. Snow that piles up on your actual page, icicles, string lights, fire, fireworks, plus frosted glass, knit cards, frozen buttons, gift boxes and snow globes.",
+  "keywords": [
+    "snow",
+    "snowfall",
+    "winter",
+    "christmas",
+    "new-year",
+    "fireworks",
+    "holiday",
+    "effects",
+    "canvas",
+    "physics",
+    "react",
+    "terminal",
+    "cli",
+    "ui",
+    "frosted-glass",
+    "components",
+    "tailwind",
+    "web-components"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PratikTomar/winterfx.git"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./dist/elements.js",
+    "./dist/elements.cjs",
+    "./dist/winterfx.global.js",
+    "./dist/winterfx-ui.global.js"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/winterfx.global.js",
+  "jsdelivr": "./dist/winterfx.global.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.ts",
+      "import": "./dist/ui.js",
+      "require": "./dist/ui.cjs"
+    },
+    "./ui.css": "./dist/ui.css",
+    "./elements": {
+      "types": "./dist/ui/elements.d.ts",
+      "import": "./dist/elements.js",
+      "require": "./dist/elements.cjs"
+    },
+    "./tailwind": {
+      "types": "./dist/ui/tailwind.d.ts",
+      "import": "./dist/tailwind.js",
+      "require": "./dist/tailwind.cjs"
+    },
+    "./global": "./dist/winterfx.global.js",
+    "./ui.global": "./dist/winterfx-ui.global.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "winterfx": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "vite site",
+    "build:site": "vite build site",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "size": "size-limit"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "size-limit": [
+    {
+      "name": "core (all web effects)",
+      "path": "dist/index.js",
+      "import": "*",
+      "limit": "15 kB"
+    },
+    {
+      "name": "snow only",
+      "path": "dist/index.js",
+      "import": "{ snow }",
+      "limit": "6 kB"
+    },
+    {
+      "name": "winter UI (all components, JS + inlined CSS)",
+      "path": "dist/ui.js",
+      "import": "*",
+      "limit": "18.5 kB"
+    },
+    {
+      "name": "winter UI: one behaviour (gift)",
+      "path": "dist/ui.js",
+      "import": "{ gift }",
+      "limit": "2 kB"
+    }
+  ],
+  "devDependencies": {
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "size-limit": "^14.3.0",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

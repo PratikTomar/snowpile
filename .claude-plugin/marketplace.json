@@ -1,0 +1,11 @@
+{
+  "name": "winterfx",
+  "owner": { "name": "Pratik Tomar" },
+  "plugins": [
+    {
+      "name": "winterfx",
+      "source": "./",
+      "description": "Physics winter effects for websites, React apps and terminals."
+    }
+  ]
+}

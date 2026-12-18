@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>winterfx: let it snow on your actual website</title>
+    <meta name="description" content="Physics winter effects for the web, React and your terminal. Snow that piles up on your headings, icicles, string lights, a crackling fire, fireworks and a New Year countdown." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <nav class="nav" id="nav">
+      <a class="brand" href="#top">winter<span>fx</span></a>
+      <div class="links">
+        <a href="#effects">Effects</a>
+        <a href="#ui">UI</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#sweater">Sweater</a>
+        <a href="#nye">New Year</a>
+        <a href="https://github.com/PratikTomar/winterfx" class="gh">GitHub</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <p class="eyebrow">winterfx · physics winter effects</p>
+      <h1 id="hero-title">Let it snow on your <em>actual</em> website.</h1>
+      <p class="lede">
+        Snow that lands on your headings and buttons and piles up. Your cursor melts it, and a click knocks it off. There are also icicles, string lights, a crackling fire, frost and fireworks. It works on the web, in React and in your terminal.
+      </p>
+      <div class="cta">
+        <button class="btn primary" data-copy="npm i winterfx">npm i winterfx <span class="copy">copy</span></button>
+        <button class="btn" data-copy="npx winterfx">npx winterfx <span class="copy">copy</span></button>
+      </div>
+      <p class="hint">Hover the heading to melt the snow. Click it to knock the snow off.</p>
+    </header>
+
+    <section class="install" id="install">
+      <article class="code-card" data-winter-catch>
+        <h3>Script tag</h3>
+        <pre><code>&lt;script src="https://unpkg.com/winterfx"
+  data-effects="snow,lights"&gt;&lt;/script&gt;</code></pre>
+      </article>
+      <article class="code-card" data-winter-catch>
+        <h3>JavaScript</h3>
+        <pre><code>import { snow } from 'winterfx'
+
+snow({ accumulate: 'h1, button' })</code></pre>
+      </article>
+      <article class="code-card" data-winter-catch>
+        <h3>React</h3>
+        <pre><code>import { Snow } from 'winterfx/react'
+
+&lt;Snow accumulate="h1, .card" /&gt;</code></pre>
+      </article>
+    </section>
+
+    <section class="effects" id="effects">
+      <h2>Eight effects. One tiny overlay.</h2>
+      <p class="sub">Every effect shares one click-through canvas and one animation loop. No dependencies, and it respects <code>prefers-reduced-motion</code>.</p>
+      <div class="grid" id="effect-grid"></div>
+    </section>
+
+    <section class="ui-sec" id="ui">
+      <div class="ui-head">
+        <div>
+          <p class="eyebrow">new in 0.2 · winter UI</p>
+          <h2>Winter UI components.</h2>
+          <p class="sub">Frosted glass, knit cards, frozen buttons, gift boxes and snow globes. They are plain CSS classes with optional live JS, and also work as React components, custom elements and a Tailwind plugin. Forms stay native and nothing needs a dependency.</p>
+        </div>
+        <div class="ui-theme" id="ui-theme" role="group" aria-label="Background">
+          <button data-theme="dark" aria-pressed="true">Night</button>
+          <button data-theme="light" aria-pressed="false">Snow day</button>
+        </div>
+      </div>
+      <div class="ui-install">
+        <code>import 'winterfx/ui.css'</code>
+        <code>import { enhance } from 'winterfx/ui'</code>
+        <code>import 'winterfx/elements'</code>
+        <code>@plugin "winterfx/tailwind";</code>
+      </div>
+      <div class="ui-grid" id="ui-grid"></div>
+    </section>
+
+    <section class="terminal-sec" id="terminal">
+      <h2>…and in your terminal.</h2>
+      <p class="sub">The same physics, drawn with half-block pixels in truecolor. Try <code>npx winterfx snow --text "Happy 2027"</code>.</p>
+      <div class="term" data-winter-catch>
+        <div class="term-bar">
+          <i></i><i></i><i></i>
+          <div class="term-tabs" id="term-tabs"></div>
+        </div>
+        <canvas id="term-canvas"></canvas>
+        <div class="term-cmd" id="term-cmd"></div>
+      </div>
+    </section>
+
+    <section class="sweater-sec" id="sweater">
+      <div class="sweater-copy">
+        <h2>Knit your name into a sweater.</h2>
+        <p class="sub">A fair-isle pattern generator that you control with a seed. You can use it as a background, export it as a PNG, or print it in your terminal with <code>npx winterfx sweater --name you</code>.</p>
+        <label class="field">Name <input id="sw-name" maxlength="14" value="Merry" /></label>
+        <div class="row" id="sw-palettes"></div>
+        <div class="row">
+          <button class="btn small" id="sw-shuffle">Shuffle motifs</button>
+          <button class="btn small" id="sw-download">Download PNG</button>
+          <button class="btn small" id="sw-wear">Wear it (footer)</button>
+        </div>
+      </div>
+      <div class="sweater-preview"><canvas id="sw-canvas"></canvas></div>
+    </section>
+
+    <section class="nye" id="nye">
+      <p class="eyebrow">Countdown to 2027</p>
+      <div class="clock" id="clock" data-winter-catch>00:00:00</div>
+      <div class="cta">
+        <button class="btn primary" id="midnight">Preview midnight</button>
+        <button class="btn" id="launch">Launch a rocket</button>
+      </div>
+      <p class="hint">Fireworks are pooled: thousands of sparks and zero garbage.</p>
+    </section>
+
+    <footer class="footer" id="footer">
+      <p id="footer-note">Made for the cozy season. MIT licensed. Hover the fire to fan it, and click it for sparks.</p>
+    </footer>
+
+    <aside class="panel" id="panel">
+      <button class="panel-toggle" id="panel-toggle">❄ Controls</button>
+      <div class="panel-body">
+        <label>Density <input type="range" id="c-density" min="20" max="600" value="200" /></label>
+        <label>Wind <input type="range" id="c-wind" min="-160" max="160" value="0" /></label>
+        <label>Pile-up speed <input type="range" id="c-rate" min="0.5" max="8" step="0.5" value="2" /></label>
+        <label>Flake speed <input type="range" id="c-speed" min="20" max="200" value="70" /></label>
+        <div class="row">
+          <button class="btn small" id="c-shake">Shake all</button>
+          <button class="btn small" id="c-clear">Clear</button>
+          <button class="btn small" id="c-blizzard">Blizzard</button>
+        </div>
+      </div>
+    </aside>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
