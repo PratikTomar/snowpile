@@ -3,7 +3,7 @@ import { Encoder, detectColorMode, type ColorMode } from './ansi';
 import { PixelBuffer, rgb } from './buffer';
 import { type Key, type Scene, type SceneName, type SceneOptions, SCENES, greeting } from './scenes';
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 
 const HELP = `
   \x1b[1mwinterfx\x1b[0m ❄  cozy winter effects for your terminal

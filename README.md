@@ -45,17 +45,17 @@ npx winterfx snow --text "Happy 2027"
 
 The tag above loads a file from unpkg, a public CDN. Subresource Integrity (SRI) makes the browser check that file against a fingerprint and refuse to run it if even one byte differs.
 
-1. Keep the exact version in the URL (`@0.1.0`), so the file never changes.
+1. Keep the exact version in the URL (`@0.2.0`), so the file never changes.
 2. Make the fingerprint:
 
    ```sh
-   curl -sL https://unpkg.com/winterfx@0.1.0/dist/winterfx.global.js | openssl dgst -sha384 -binary | openssl base64 -A
+   curl -sL https://unpkg.com/winterfx@0.2.0/dist/winterfx.global.js | openssl dgst -sha384 -binary | openssl base64 -A
    ```
 
 3. Add it to the tag, after `sha384-`:
 
    ```html
-   <script src="https://unpkg.com/winterfx@0.1.0/dist/winterfx.global.js"
+   <script src="https://unpkg.com/winterfx@0.2.0/dist/winterfx.global.js"
            integrity="sha384-PASTE_THE_HASH_HERE" crossorigin="anonymous"
            data-effects="snow,lights" defer></script>
    ```

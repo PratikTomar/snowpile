@@ -1,6 +1,6 @@
 {
   "name": "winterfx",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Add physics winter effects (snow that piles up on your page, icicles, string lights, fire, frost, fireworks, a New Year countdown, knitted sweaters) to any website, React app or terminal.",
   "keywords": ["winter", "snow", "christmas", "new-year", "effects", "canvas", "react"],
   "license": "MIT",
