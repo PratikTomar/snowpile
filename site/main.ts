@@ -1,4 +1,5 @@
 import {
+  aurora,
   countdown,
   fireplace,
   fireworks,
@@ -6,35 +7,43 @@ import {
   icicles,
   lights,
   snow,
+  sound,
   sweater,
   sweaterCanvas,
   SWEATER_PALETTES,
   setZIndex,
 } from '../src/index';
+import { enhance, toast } from '../src/ui/index';
+import { mountHorizon, mountScene } from './scene';
 import { mountTerminal } from './terminal';
 import { mountUi } from './ui';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector(s) as T;
 
-const toast = (msg: string) => {
-  const t = document.createElement('div');
-  t.className = 'toast';
-  t.textContent = msg;
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 1600);
+mountScene($('#scene'));
+mountHorizon($('#horizon'));
+
+const menu = $('#menu');
+const links = $('#links');
+const setMenu = (on: boolean) => {
+  links.classList.toggle('open', on);
+  menu.setAttribute('aria-expanded', String(on));
 };
+menu.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links.addEventListener('click', () => setMenu(false));
 
 document.querySelectorAll<HTMLElement>('[data-copy]').forEach((b) =>
   b.addEventListener('click', () => {
-    navigator.clipboard?.writeText(b.dataset.copy!);
-    toast(`Copied: ${b.dataset.copy}`);
+    navigator.clipboard?.writeText(b.dataset.copy!).then(
+      () => toast(`Copied ${b.dataset.copy}`, { duration: 2200 }),
+      () => toast('Could not copy. Select the text instead'),
+    );
   }),
 );
 
 // ---- effects -------------------------------------------------------------
-// Above the sticky nav (10), below the control panel (20).
 setZIndex(15);
-const snowOpts = { accumulate: 'h1, .btn, .clock, [data-winter-catch]', rate: 2, preload: 2 };
+const snowOpts = { accumulate: 'h1, .hero .wfx-sketch-button, .nye .wfx-sketch-button, [data-winter-catch]', rate: 2, preload: 2.4, size: [1.3, 4] as [number, number], outline: '#1d2a33' };
 const fw = fireworks({ click: false });
 
 interface Card {
@@ -49,78 +58,23 @@ interface Card {
 type Stoppable = { destroy(): void } | (() => void);
 const live = new Map<string, Stoppable>();
 const cards: Card[] = [
-  {
-    key: 'snow',
-    title: 'Snow',
-    text: 'Flakes at three depths with sway and gusts from the cursor. The near flakes land on real elements and pile up.',
-    code: "snow({ accumulate: 'h1, button' })",
-    on: true,
-    start: () => snow(snowOpts),
-  },
-  {
-    key: 'icicles',
-    title: 'Icicles',
-    text: 'They grow under edges, drip, and snap off with a click before shattering at the bottom of the screen.',
-    code: "icicles({ target: 'nav' })",
-    on: true,
-    start: () => icicles({ target: '.code-card, .term, .sweater-preview', length: 44 }),
-  },
-  {
-    key: 'lights',
-    title: 'String lights',
-    text: 'A Verlet rope that sags, sways in the breeze and swings when your cursor brushes it.',
-    code: "lights({ mode: 'twinkle' })",
-    on: true,
-    start: () => lights({ target: '#nav', edge: 'bottom', span: 170 }),
-  },
-  {
-    key: 'fire',
-    title: 'Fireplace',
-    text: 'A cellular pixel fire with embers and warm light. Hover it to fan the flames.',
-    code: "fireplace({ target: 'footer' })",
-    on: true,
-    start: () => fireplace({ target: '#footer', height: 170, logs: true }),
-  },
-  {
-    key: 'frost',
-    title: 'Frost',
-    text: 'Hexagonal ice creeps in from the window edges. Wipe it away like breath on glass, and it grows back.',
-    code: "frost({ wipe: 'hover' })",
-    on: false,
-    start: () => frost(),
-  },
-  {
-    key: 'fireworks',
-    title: 'Fireworks',
-    text: 'Peony, ring, willow, palm, crossette and heart bursts. Click anywhere empty to launch one.',
-    code: 'fireworks({ click: true })',
-    on: false,
-    start: () => fireworks({ click: true }),
-  },
-  {
-    key: 'sweater',
-    title: 'Ugly sweater',
-    text: 'Knitted backgrounds with snowflakes, trees and reindeer, plus your own text.',
-    code: "sweater('.card', { text: 'HO HO' })",
-    on: false,
-    start: () => sweater('.fx', { palette: 'nordic', stitch: 7 }),
-  },
-  {
-    key: 'countdown',
-    title: 'Countdown',
-    text: 'Counts down to local midnight on 1 January and ends with a fireworks finale.',
-    code: "countdown({ target: '#clock' })",
-    on: true,
-    start: () => countdown({ target: '#clock' }),
-  },
+  { key: 'snow', title: 'Snow', text: 'Falls at three depths and drifts in gusts from the cursor. The near flakes land on real elements and pile up.', code: "snow({ accumulate: 'h1, button' })", on: true, start: () => snow(snowOpts) },
+  { key: 'icicles', title: 'Icicles', text: 'Grow under edges and drip. Click one and it snaps, then shatters at the bottom of the window.', code: "icicles({ target: 'nav' })", on: true, start: () => icicles({ target: '.eave, .fx-list, .term, .sweater-preview', length: 40 }) },
+  { key: 'lights', title: 'String lights', text: 'A rope that sags between pins, sways in the breeze and swings when the cursor brushes it.', code: "lights({ mode: 'twinkle' })", on: true, start: () => lights({ target: '.eave, .sweater-preview', edge: 'top', span: 120 }) },
+  { key: 'fire', title: 'Fireplace', text: 'A pixel fire with embers and warm light. Hover to fan the flames. It burns in the footer.', code: "fireplace({ target: 'footer' })", on: true, start: () => fireplace({ target: '#footer', height: 170, logs: true }) },
+  { key: 'aurora', title: 'Aurora', text: 'Slow curtains of northern light for dark sections. It hangs over the New Year countdown.', code: "aurora({ target: '.night' })", on: true, start: () => aurora({ target: '#nye', opacity: 0.55 }) },
+  { key: 'frost', title: 'Frost', text: 'Ice crystals creep in from the window edges. Wipe them away and they grow back.', code: "frost({ wipe: 'hover' })", on: false, start: () => frost() },
+  { key: 'fireworks', title: 'Fireworks', text: 'Peony, ring, willow, palm, crossette and heart bursts. Click any empty spot to launch one.', code: 'fireworks({ click: true })', on: false, start: () => fireworks({ click: true }) },
+  { key: 'sound', title: 'Sound', text: 'A crackling fire, ice that cracks, gifts that pop and snow that crunches. Synthesised, and silent until you ask.', code: 'sound({ fire: true })', on: false, start: () => sound({ fire: true }) },
+  { key: 'sweater', title: 'Ugly sweater', text: 'Knits snowflakes, trees, reindeer and your own text into any background. Try it on the terminal frame.', code: "sweater('.card', { text: 'HO HO' })", on: false, start: () => sweater('.term', { palette: 'nordic', stitch: 7 }) },
+  { key: 'countdown', title: 'Countdown', text: 'Counts down to local midnight on 1 January and ends with a fireworks finale.', code: "countdown({ target: '#clock' })", on: true, start: () => countdown({ target: '#clock' }) },
 ];
 
 const grid = $('#effect-grid');
 for (const c of cards) {
-  const el = document.createElement('article');
+  const el = document.createElement('li');
   el.className = 'fx';
-  el.dataset.winterCatch = '';
-  el.innerHTML = `<header><h3>${c.title}</h3><input type="checkbox" class="switch" aria-label="Toggle ${c.title}" ${c.on ? 'checked' : ''}></header><p>${c.text}</p><code class="snippet">${c.code}</code>`;
+  el.innerHTML = `<label><input type="checkbox" class="wfx-check" aria-label="${c.title}" ${c.on ? 'checked' : ''}><span class="fx-top"><h3>${c.title}</h3><code>${c.code}</code></span><p>${c.text}</p></label>`;
   grid.appendChild(el);
   const sw = el.querySelector('input')!;
   const toggle = (on: boolean) => {
@@ -137,10 +91,7 @@ for (const c of cards) {
 
 const snowHandle = () => live.get('snow') as ReturnType<typeof snow> | undefined;
 
-// ---- control panel ---------------------------------------------------------
-const panel = $('#panel');
-$('#panel-toggle').addEventListener('click', () => panel.classList.toggle('closed'));
-if (innerWidth < 700) panel.classList.add('closed');
+// ---- snow controls ---------------------------------------------------------
 const slider = (id: string, key: 'density' | 'wind' | 'rate' | 'speed') => {
   const input = $<HTMLInputElement>(id);
   input.addEventListener('input', () => {
@@ -157,7 +108,7 @@ $('#c-clear').addEventListener('click', () => snowHandle()?.clear());
 let blizzard = false;
 $('#c-blizzard').addEventListener('click', (e) => {
   blizzard = !blizzard;
-  (e.currentTarget as HTMLElement).classList.toggle('on', blizzard);
+  (e.currentTarget as HTMLElement).setAttribute('aria-pressed', String(blizzard));
   snowHandle()?.set(blizzard ? { density: 650, wind: 140, rate: 6, speed: 150 } : { density: 200, wind: 0, rate: 2, speed: 70 });
 });
 
@@ -219,7 +170,7 @@ wearBtn.addEventListener('click', () => {
   // A frosted-glass pill keeps the footer text readable on any palette.
   $('#footer-note').classList.toggle('wfx-glass', !!worn);
   $('#footer-note').classList.toggle('wfx-glass--dark', !!worn);
-  wearBtn.textContent = worn ? 'Take it off' : 'Wear it (footer)';
+  wearBtn.lastChild!.textContent = worn ? 'Take it off the footer' : 'Wear it on the footer';
   wearBtn.setAttribute('aria-pressed', String(!!worn));
 });
 renderSweater();
@@ -236,7 +187,8 @@ $('#midnight').addEventListener('click', () => {
 });
 
 // ---- winter UI ---------------------------------------------------------------
-mountUi($('#ui-grid'), $('#ui'), $('#ui-theme'));
+mountUi($('#ui-grid'), $('#ui'), $('#ui-theme'), $('#ui-lang'), $('#ui-setup'));
+enhance(document);
 
 // ---- terminal preview ---------------------------------------------------------
 mountTerminal($<HTMLCanvasElement>('#term-canvas'), $('#term-tabs'), $('#term-cmd'));

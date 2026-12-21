@@ -1,14 +1,15 @@
 import {
   type CSSProperties,
+  type ForwardedRef,
   type ReactNode,
   createElement,
   forwardRef,
   useEffect,
-  useImperativeHandle,
   useRef,
   useState,
 } from 'react';
 import {
+  type AuroraOptions,
   type FireplaceOptions,
   type FireworksHandle,
   type FireworksOptions,
@@ -18,7 +19,10 @@ import {
   type Remaining,
   type SnowHandle,
   type SnowOptions,
+  type SoundHandle,
+  type SoundOptions,
   type SweaterRenderOptions,
+  aurora,
   countdown,
   fireplace,
   fireworks,
@@ -28,6 +32,7 @@ import {
   lights,
   nextNewYear,
   snow,
+  sound,
   sweater,
   timeUntil,
 } from '../index';
@@ -37,13 +42,20 @@ function key(o: object): string {
   return JSON.stringify(o, (_k, v) => (typeof v === 'function' || (typeof Element !== 'undefined' && v instanceof Element) ? undefined : v));
 }
 
-function useFx<H extends { destroy(): void }>(start: () => H | null, deps: unknown[], handleRef?: { current: H | null }) {
+function useFx<H extends { destroy(): void }>(start: () => H | null, deps: unknown[], handleRef?: { current: H | null }, outer?: ForwardedRef<H | null>) {
+  // The effect starts after refs are attached, so hand the live handle over ourselves.
+  const give = (h: H | null) => {
+    if (typeof outer === 'function') outer(h);
+    else if (outer) outer.current = h;
+  };
   useEffect(() => {
     const h = start();
     if (handleRef) handleRef.current = h;
+    give(h);
     return () => {
       h?.destroy();
       if (handleRef) handleRef.current = null;
+      give(null);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
@@ -54,9 +66,8 @@ export type SnowProps = SnowOptions & { paused?: boolean };
 /** Snow over the whole page. `accumulate` picks what it piles up on. */
 export const Snow = forwardRef<SnowHandle | null, SnowProps>(function Snow({ paused, ...opts }, ref) {
   const h = useRef<SnowHandle | null>(null);
-  useFx(() => snow(opts), [key(opts)], h);
+  useFx(() => snow(opts), [key(opts)], h, ref);
   useEffect(() => void (paused ? h.current?.pause() : h.current?.resume()), [paused]);
-  useImperativeHandle(ref, () => h.current!, []);
   return null;
 });
 
@@ -97,11 +108,25 @@ export function Frost(opts: FrostOptions) {
   return null;
 }
 
+/** Northern lights. Wrap a dark element to fill it, or leave empty for the top of the window. */
+export function Aurora({ children, className, style, as = 'div', ...opts }: WrapProps & Omit<AuroraOptions, 'target'>) {
+  const el = useRef<HTMLElement>(null);
+  const wrap = children !== undefined;
+  useFx(() => aurora(wrap ? { ...opts, target: el.current } : opts), [key(opts), wrap]);
+  return wrap ? createElement(as, { ref: el, className, style }, children) : null;
+}
+
+/** Optional sound. Render it only once the visitor has asked for it. */
+export const Sound = forwardRef<SoundHandle | null, SoundOptions>(function Sound(opts, ref) {
+  const h = useRef<SoundHandle | null>(null);
+  useFx(() => sound(opts), [key(opts)], h, ref);
+  return null;
+});
+
 /** Fireworks. Use a ref to `launch()` or `finale()`. */
 export const Fireworks = forwardRef<FireworksHandle | null, FireworksOptions>(function Fireworks(opts, ref) {
   const h = useRef<FireworksHandle | null>(null);
-  useFx(() => fireworks(opts), [key(opts)], h);
-  useImperativeHandle(ref, () => h.current!, []);
+  useFx(() => fireworks(opts), [key(opts)], h, ref);
   return null;
 });
 
@@ -143,6 +168,6 @@ export function Sweater({ children, className, style, as = 'div', ...opts }: Wra
 }
 
 export { timeUntil, nextNewYear };
-export type { SnowHandle, FireworksHandle, Remaining };
+export type { SoundHandle, SnowHandle, FireworksHandle, Remaining };
 
 export * from './ui';

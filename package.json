@@ -1,7 +1,7 @@
 {
   "name": "snowpile",
-  "version": "0.2.1",
-  "description": "Physics winter effects and winter UI components for your website, React app and terminal. Snow that piles up on your actual page, icicles, string lights, fire, fireworks, plus frosted glass, knit cards, frozen buttons, gift boxes and snow globes.",
+  "version": "0.3.0",
+  "description": "Physics winter effects and winter UI components for your website, React app and terminal. Snow that piles up on your actual page, icicles, string lights, fire, fireworks, aurora, plus hand-drawn sketch components, frosted glass, knit tabs, gift boxes and a snowman builder.",
   "keywords": [
     "snow",
     "snowfall",
@@ -20,7 +20,9 @@
     "frosted-glass",
     "components",
     "tailwind",
-    "web-components"
+    "web-components",
+    "hand-drawn",
+    "sketch"
   ],
   "license": "MIT",
   "homepage": "https://snowpile.vercel.app/",
@@ -107,7 +109,7 @@
       "name": "core (all web effects)",
       "path": "dist/index.js",
       "import": "*",
-      "limit": "15 kB"
+      "limit": "16.5 kB"
     },
     {
       "name": "snow only",
@@ -119,7 +121,7 @@
       "name": "winter UI (all components, JS + inlined CSS)",
       "path": "dist/ui.js",
       "import": "*",
-      "limit": "18.5 kB"
+      "limit": "26.5 kB"
     },
     {
       "name": "winter UI: one behaviour (gift)",

@@ -5,7 +5,7 @@ import { cssText, styles } from '../src/ui/styles';
 import { Coverage, crackPaths, icicleRow, snowcapPath, svgUrl, icicleSvg } from '../src/ui/gen';
 import { createRng } from '../src/core/rng';
 import winter from '../src/ui/tailwind';
-import { enhance, ensureStyles, defineElements } from '../src/ui/index';
+import { DOODLES, SNOWMAN_PARTS, doodleSvg, snowmanSvg, toast, enhance, ensureStyles, defineElements } from '../src/ui/index';
 import { sweater } from '../src/index';
 import {
   CandyProgress,
@@ -15,8 +15,19 @@ import {
   GiftBox,
   IceSlab,
   IcyBorder,
+  Doodle,
+  FrostedModal,
   KnitCard,
   KnitInput,
+  KnitTabs,
+  Mark,
+  MittenCursor,
+  Sketch,
+  SketchButton,
+  SketchCheck,
+  SketchInput,
+  SketchProgress,
+  Snowman,
   LightsBorder,
   OrnamentToggle,
   ScratchFrost,
@@ -74,7 +85,7 @@ describe('css serializer', () => {
   });
   it('the stylesheet covers every component and has no bad values', () => {
     const css = cssText();
-    for (const c of ['glass', 'knit', 'ice', 'frozen', 'toggle', 'progress', 'slider', 'input', 'icy', 'snowcap', 'divider', 'lights', 'gift', 'scratch', 'globe'])
+    for (const c of ['glass', 'knit', 'ice', 'frozen', 'toggle', 'progress', 'slider', 'input', 'icy', 'snowcap', 'divider', 'lights', 'gift', 'scratch', 'globe', 'tabs', 'modal', 'toast', 'mitten', 'sketch', 'sketch-button', 'sketch-input', 'sketch-progress', 'check', 'mark', 'doodle', 'snowman'])
       expect(css).toContain(`.wfx-${c}`);
     expect(css).toContain('--wfx-ui:1');
     expect(css).not.toMatch(/undefined|NaN|\[object/);
@@ -128,6 +139,32 @@ describe('shape generators', () => {
   });
 });
 
+describe('doodles and snowman', () => {
+  it('draws every doodle, the same way each time', () => {
+    for (const n of DOODLES) {
+      const s = doodleSvg(n);
+      expect(s, n).toBe(doodleSvg(n));
+      expect(s, n).not.toMatch(/NaN|undefined|Infinity/);
+      expect(s, n).not.toBe(doodleSvg(n, { seed: 77 }));
+    }
+  });
+  it('draws every look, and only as many balls as asked for', () => {
+    for (const [part, looks] of Object.entries(SNOWMAN_PARTS))
+      for (const l of looks) expect(snowmanSvg({ [part]: l }), `${part} ${l}`).not.toMatch(/NaN|undefined/);
+    for (const balls of [0, 1, 2, 3]) expect(snowmanSvg({ balls }).split('data-ball').length - 1).toBe(balls);
+    expect(snowmanSvg({ balls: 2 })).not.toContain('data-part');
+    expect(snowmanSvg({ interactive: true })).toContain('aria-label="Change hat, now top"');
+    expect(snowmanSvg()).not.toContain('role="button"');
+    // Unknown looks fall back to the default and never reach the markup.
+    const evil = '"><img src=x onerror=alert(1)>';
+    for (const part of Object.keys(SNOWMAN_PARTS)) expect(snowmanSvg({ [part]: evil, interactive: true } as never)).toBe(snowmanSvg({ interactive: true }));
+  });
+  it('changing one part leaves the others untouched', () => {
+    const nose = (s: string) => /data-part="nose".*?<\/g>/.exec(s)![0];
+    expect(nose(snowmanSvg({ hat: 'top' }))).toBe(nose(snowmanSvg({ hat: 'bucket' })));
+  });
+});
+
 describe('tailwind plugin', () => {
   const run = (plugin: { handler: (api: never) => void }) => {
     const seen: Record<string, CSSObject> = {};
@@ -150,7 +187,7 @@ describe('tailwind plugin', () => {
     const { seen, matched } = run(winter);
     const { classes } = group(styles().components);
     for (const k of Object.keys(classes)) expect(seen[k], k).toBeDefined();
-    for (const c of ['glass', 'knit', 'ice', 'frozen', 'toggle', 'progress', 'slider', 'input', 'icy', 'snowcap', 'divider', 'lights', 'gift', 'scratch', 'globe'])
+    for (const c of ['glass', 'knit', 'ice', 'frozen', 'toggle', 'progress', 'slider', 'input', 'icy', 'snowcap', 'divider', 'lights', 'gift', 'scratch', 'globe', 'tabs', 'modal', 'toast', 'mitten', 'sketch', 'sketch-button', 'sketch-input', 'sketch-progress', 'check', 'mark', 'doodle', 'snowman'])
       expect(seen[`.wfx-${c}`], c).toBeDefined();
     // Tailwind v4: every top-level key of components/utilities is a single class.
     const classKeys = Object.keys(seen).filter((k) => k.startsWith('.'));
@@ -177,6 +214,7 @@ describe('server safety', () => {
     expect(() => ensureStyles()).not.toThrow();
     expect(() => defineElements()).not.toThrow();
     expect(() => enhance().destroy()).not.toThrow();
+    expect(() => toast('hi').close()).not.toThrow();
     const s = sweater('#x');
     expect(typeof s).toBe('function');
     expect(typeof s.update).toBe('function');
@@ -200,6 +238,17 @@ describe('server safety', () => {
         <SnowCap>cap</SnowCap>
         <LightsBorder position="bottom">lights</LightsBorder>
         <WinterDivider variant="candy" />
+        <KnitTabs label="Wool" selected={1} items={[{ label: 'One', content: 'first' }, { label: 'Two', content: 'second' }]} />
+        <FrostedModal>dialog</FrostedModal>
+        <MittenCursor>mitten</MittenCursor>
+        <Sketch fill="hachure">box</Sketch>
+        <SketchButton fill="solid">Go</SketchButton>
+        <SketchInput aria-label="i" />
+        <SketchCheck type="radio" aria-label="r" />
+        <SketchProgress value={3} max={10} />
+        <Mark type="circle">word</Mark>
+        <Doodle name="pine" size={40} />
+        <Snowman hat="bucket" size={200} />
         <GiftBox paper="#123456">
           <p>present</p>
         </GiftBox>
@@ -211,7 +260,7 @@ describe('server safety', () => {
         </SnowGlobe>
       </>,
     );
-    for (const c of ['wfx-glass wfx-glass--dark', 'wfx-knit', 'data-palette="candy"', 'wfx-ice', 'wfx-frozen', 'wfx-toggle', 'role="switch"', 'wfx-progress', 'wfx-slider', 'wfx-input', 'wfx-icy', 'wfx-snowcap', 'wfx-lights wfx-lights--bottom', 'wfx-divider wfx-divider--candy', 'wfx-gift is-wrapped', 'aria-expanded="false"', '<p>present</p>', 'wfx-scratch', '<p>secret</p>', 'wfx-globe__dome', '--size:180px', '--wfx-paper:#123456'])
+    for (const c of ['<div role="tabpanel">second</div>', '<dialog class="wfx-modal">', 'wfx-mitten', 'wfx-sketch-button--solid', 'wfx-sketch-input', 'type="radio"', 'wfx-sketch-progress', 'data-mark="circle"', '--size:40px', 'data-part="hat"', 'wfx-glass wfx-glass--dark', 'wfx-knit', 'data-palette="candy"', 'wfx-ice', 'wfx-frozen', 'wfx-toggle', 'role="switch"', 'wfx-progress', 'wfx-slider', 'wfx-input', 'wfx-icy', 'wfx-snowcap', 'wfx-lights wfx-lights--bottom', 'wfx-divider wfx-divider--candy', 'wfx-gift is-wrapped', 'aria-expanded="false"', '<p>present</p>', 'wfx-scratch', '<p>secret</p>', 'wfx-globe__dome', '--size:180px', '--wfx-paper:#123456'])
       expect(html).toContain(c);
   });
 });

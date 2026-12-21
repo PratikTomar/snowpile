@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="snowpile: let it snow on your actual website" width="100%">
+  <img src="assets/hero.png" alt="A hand-drawn cabin with real snow piling up on its roof and on the page heading" width="100%">
 </p>
 
 <p align="center">
@@ -29,18 +29,18 @@ Physics winter effects for the web, React and your terminal. Snow lands on your 
 npx snowpile snow --text "Happy 2027"
 ```
 
-- **Zero dependencies.** Snow alone is about 5.5 kB brotli, and all eight effects together are about 14 kB. Each effect tree-shakes on its own.
+- **Zero dependencies.** Snow alone is about 5.5 kB brotli, and every effect together is about 16 kB. Each effect tree-shakes on its own.
 - **One overlay.** Every effect shares one click-through canvas and one animation loop, and pauses with the tab.
 - **Polite.** It respects `prefers-reduced-motion`, lowers quality automatically on slow devices, and is safe to import during server rendering.
 - **Everywhere.** It works as a script tag, an ES module, React components, a terminal CLI and a Claude Code skill.
-- **Winter UI.** Frosted glass, knit cards, frozen buttons, ornament toggles, candy-cane progress bars, icy borders, snow caps, gift boxes, scratch-off frost and snow globes. They come as CSS classes, React components, custom elements and a Tailwind plugin.
+- **Winter UI.** Hand-drawn sketch components, frosted glass, knit tabs, knit cards, frozen buttons, ornament toggles, candy-cane progress bars, icy borders, snow caps, gift boxes, scratch-off frost and snow globes. They come as CSS classes, React components, custom elements and a Tailwind plugin.
 
 ## Install
 
 ### Script tag (any site, no build)
 
 ```html
-<script src="https://unpkg.com/snowpile@0.2.1/dist/snowpile.global.js"
+<script src="https://unpkg.com/snowpile@0.3.0/dist/snowpile.global.js"
         data-effects="snow,lights" defer></script>
 ```
 
@@ -49,17 +49,17 @@ npx snowpile snow --text "Happy 2027"
 
 The tag above loads a file from unpkg, a public CDN. Subresource Integrity (SRI) makes the browser check that file against a fingerprint and refuse to run it if even one byte differs.
 
-1. Keep the exact version in the URL (`@0.2.1`), so the file never changes.
+1. Keep the exact version in the URL (`@0.3.0`), so the file never changes.
 2. Make the fingerprint:
 
    ```sh
-   curl -sL https://unpkg.com/snowpile@0.2.1/dist/snowpile.global.js | openssl dgst -sha384 -binary | openssl base64 -A
+   curl -sL https://unpkg.com/snowpile@0.3.0/dist/snowpile.global.js | openssl dgst -sha384 -binary | openssl base64 -A
    ```
 
 3. Add it to the tag, after `sha384-`:
 
    ```html
-   <script src="https://unpkg.com/snowpile@0.2.1/dist/snowpile.global.js"
+   <script src="https://unpkg.com/snowpile@0.3.0/dist/snowpile.global.js"
            integrity="sha384-PASTE_THE_HASH_HERE" crossorigin="anonymous"
            data-effects="snow,lights" defer></script>
    ```
@@ -69,7 +69,7 @@ You can skip all of this while trying the library out.
 
 | Attribute | Meaning |
 |---|---|
-| `data-effects` | Comma list: `snow, icicles, lights, fire, fireworks, frost` |
+| `data-effects` | Comma list: `snow, icicles, lights, fire, fireworks, frost, aurora` |
 | `data-catch` | What snow piles on (default `h1, h2, button, .btn, [data-winter-catch]`) |
 | `data-icicles`, `data-lights` | Where to hang icicles and lights |
 | `data-ground="true"` | Snow also piles along the bottom of the window |
@@ -148,6 +148,8 @@ Then ask for something like *"add snow that piles up on my headings, and lights 
 | **Frost** | Hexagonal ice grows in from the window edges. Wipe it away and it grows back. | `frost({ wipe })` |
 | **Fireworks** | Peony, ring, willow, palm, crossette and heart bursts, with pooled particles. | `fireworks({ click, auto })` |
 | **Countdown** | Counts down to local midnight on 1 January and ends with a fireworks finale. | `countdown({ target })` |
+| **Aurora** | Slow curtains of northern light. Best over dark sections. | `aurora({ target })` |
+| **Sound** | A crackling fire, cracking ice, popping gifts, crunching snow and distant fireworks, all synthesised. Off until you call it. | `sound({ fire, volume })` |
 | **Sweater** | A fair-isle knit pattern with snowflakes, trees, reindeer, hearts and your text. | `sweater(el, { text })` |
 
 <img src="assets/sweater.png" alt="Sweater studio with a name knitted into the pattern" width="100%">
@@ -164,6 +166,7 @@ Then ask for something like *"add snow that piles up on my headings, and lights 
 | `depth` | `26` | Max pile height in px |
 | `melt` / `shake` / `gust` | `true` | Cursor interactions |
 | `ground` | `false` | Pile snow along the bottom of the window |
+| `outline` | none | Draws a line along the top of settled snow, so it shows on white and pale pages |
 | `preload` | `0` | Start with some snow already settled |
 
 Every effect returns `{ pause, resume, destroy }`. Use `setZIndex(n)` to place the overlay under your modals.
@@ -180,7 +183,7 @@ Every effect returns `{ pause, resume, destroy }`. Use `setZIndex(n)` to place t
 ![Winter UI gallery](assets/ui.png)
 </details>
 
-There are fifteen components in four groups. Each one reads as finished with CSS alone, and the optional JS adds the live parts. Form controls stay native (`<input>`, `<progress>`, `<button>`), so labels, forms and keyboards work as usual.
+Each one reads as finished with CSS alone, and the optional JS adds the live parts. Form controls stay native (`<input>`, `<progress>`, `<button>`), so labels, forms and keyboards work as usual.
 
 | Group | Class | What it does |
 |---|---|---|
@@ -195,7 +198,16 @@ There are fifteen components in four groups. Each one reads as finished with CSS
 | | `wfx-snowcap` | Lumpy snow resting on top of anything. |
 | | `wfx-divider` (`--candy`, `--icicle`) | An `<hr>` as stitches, a candy stripe or icicles. |
 | | `wfx-lights` (`--bottom`) | A twinkling garland along an edge. |
-| Delight | `wfx-gift` | Click to unwrap. The bow, lid and confetti go, and the content is revealed (`wfx:open`). |
+| Sketch | `wfx-sketch` | A hand-drawn box. `data-fill` is hachure, cross, zigzag, dots or solid. It redraws itself on hover. |
+| | `wfx-sketch-button` (`--solid`), `wfx-sketch-input`, `wfx-check`, `wfx-sketch-progress` | Native controls drawn in pen. |
+| | `wfx-mark` | Annotates a few words. `data-mark` is underline, circle, box, highlight, strike or bracket. |
+| | `wfx-doodle` | `data-doodle` is pine, snowflake, mitten, mug, gift, star, cabin or skate. |
+| Messages | `wfx-tabs` | Knit tabs, built from children with `data-tab="Label"` (`wfx:change`). |
+| | `wfx-modal` | A frosted native `<dialog>`. Open it with `data-wfx-open="id"`, close it with `data-wfx-close`. |
+| | `toast(message, { duration, action })` | A snow-capped message. |
+| Delight | `wfx-snowman` | Build and dress a snowman. `data-build` starts from the first snowball (`wfx:change`). |
+| | `wfx-mitten` | Turns the cursor into a mitten. |
+| | `wfx-gift` | Click to unwrap. The bow, lid and confetti go, and the content is revealed (`wfx:open`). |
 | | `wfx-scratch` | Scratch the frost off to reveal the content, or press Enter (`wfx:reveal`). |
 | | `wfx-globe` | A snow globe. Drag it to shake the snow up, and the snow piles up again. |
 
@@ -211,6 +223,17 @@ enhance()                           // brings every .wfx-* element to life, now 
 <div class="wfx-glass" data-frost-edge data-wipe>…</div>
 <button class="wfx-frozen">Break the ice</button>
 <div class="wfx-gift">Your coupon: WINTER26</div>
+```
+
+**Draw your own.** `sketchpad()` is a small seeded sketch engine inspired by [Rough.js](https://roughjs.com), written from scratch so there is still no dependency. It returns SVG strings and runs on the server.
+
+```js
+import { sketchpad } from 'snowpile/ui'
+
+sketchpad({ seed: 7 })
+  .circle(50, 28, 16, { paper: '#fff' })
+  .rect(20, 50, 60, 36, { fill: 'cross' })
+  .svg(100, 100)
 ```
 
 **React:**
@@ -230,6 +253,7 @@ The components are safe for server rendering. Styles are injected on first mount
 
 ```html
 <script src="https://unpkg.com/snowpile/dist/snowpile-ui.global.js"></script>
+<wfx-snowman hat="beanie" size="240"></wfx-snowman>
 <wfx-gift paper="#1f5c3a">…</wfx-gift>
 <wfx-globe size="220">…</wfx-globe>
 <wfx-toggle name="lights" checked></wfx-toggle>
@@ -248,7 +272,7 @@ plugins: [require('snowpile/tailwind')]    // v3
 
 This adds every `wfx-*` class plus `frost-blur-{sm,md,lg,xl}`, `knit-{palette}`, `candy-stripes`, `snowcap`, `icy-border` and the colours `ice-50…700`, `snow`, `candy`, `pine` and `tinsel`.
 
-Size: one behaviour such as `gift` is under 2 kB brotli. Everything in `snowpile/ui`, including the inlined stylesheet, is about 18 kB, and `ui.css` alone is about 5.5 kB.
+Size: one behaviour such as `gift` is under 2 kB brotli. Everything in `snowpile/ui`, including the inlined stylesheet, is about 26 kB.
 
 ## How it works
 
@@ -267,7 +291,6 @@ npm run build
 
 ## Roadmap
 
-- More UI: a frosted modal and toast, a mitten-shaped cursor and a knit tabs component.
-- Sound (an optional crackle and pop), aurora and snowman builder.
+Everything from the first roadmap has shipped. Ideas are welcome in the [issues](https://github.com/PratikTomar/snowpile/issues).
 
 MIT © 2026 Pratik Tomar

@@ -7,6 +7,11 @@ import { type FrozenOptions, frozen } from './behaviors/frozen';
 import { type KnitOptions, knit } from './behaviors/knit';
 import { type ScratchOptions, scratch } from './behaviors/scratch';
 import { slider } from './behaviors/slider';
+import { type MittenOptions, mitten } from './behaviors/mitten';
+import { type ModalOptions, modal } from './behaviors/modal';
+import { type MarkOptions, type SketchOptions, doodle, mark, sketch } from './behaviors/sketch';
+import { type SnowmanOptions, snowman } from './behaviors/snowman';
+import { type TabsOptions, tabs } from './behaviors/tabs';
 import type { Behavior } from './behaviors/util';
 
 /** Every behaviour by name, with the selector `enhance()` attaches it to. */
@@ -21,6 +26,13 @@ export const BEHAVIORS = {
   scratch: { sel: '.wfx-scratch', fn: scratch as (el: HTMLElement, o?: ScratchOptions) => Behavior },
   gift: { sel: '.wfx-gift', fn: gift as (el: HTMLElement, o?: GiftOptions) => Behavior },
   globe: { sel: '.wfx-globe', fn: globe as (el: HTMLElement, o?: GlobeOptions) => Behavior },
+  tabs: { sel: '.wfx-tabs', fn: tabs as (el: HTMLElement, o?: TabsOptions) => Behavior },
+  modal: { sel: 'dialog.wfx-modal', fn: modal as (el: HTMLElement, o?: ModalOptions) => Behavior },
+  mitten: { sel: '.wfx-mitten', fn: mitten as (el: HTMLElement, o?: MittenOptions) => Behavior },
+  sketch: { sel: '.wfx-sketch,.wfx-sketch-button,.wfx-sketch-input', fn: sketch as (el: HTMLElement, o?: SketchOptions) => Behavior },
+  mark: { sel: '.wfx-mark', fn: mark as (el: HTMLElement, o?: MarkOptions) => Behavior },
+  doodle: { sel: '.wfx-doodle', fn: doodle as (el: HTMLElement, o?: object) => Behavior },
+  snowman: { sel: '.wfx-snowman', fn: snowman as (el: HTMLElement, o?: SnowmanOptions) => Behavior },
 } as const;
 
 export type BehaviorName = keyof typeof BEHAVIORS;

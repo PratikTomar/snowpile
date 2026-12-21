@@ -17,6 +17,8 @@ export interface SnowOptions {
   /** Flake radius range in px. Default [1, 3.6]. */
   size?: [number, number];
   color?: string;
+  /** Draw a line along the top of settled snow, so it reads on white and pale pages. */
+  outline?: string;
   /** Max pile depth in px. Default 26. */
   depth?: number;
   /** How fast snow builds up (1 = natural, 5 = snowstorm). Default 1. */
@@ -39,7 +41,7 @@ export interface SnowHandle extends Handle {
   shake(): void;
   /** Remove all settled snow instantly. */
   clear(): void;
-  /** Change options live (density, wind, speed, rate, melt, shake, gust, ground, color). */
+  /** Change options live (density, wind, speed, rate, melt, shake, gust, ground, color, outline). */
   set(opts: Partial<SnowOptions>): void;
 }
 
@@ -126,6 +128,7 @@ export function snow(opts: SnowOptions = {}): SnowHandle {
   const shakeSurface = (s: Surface, st: PileState) => {
     // About one flake per flake's worth of snow, so the cloud matches the pile.
     let acc = 0;
+    if (st.pile.mass() > 20) document.dispatchEvent(new CustomEvent('snowpile:shake'));
     const unit = 6 * (o.rate ?? 1);
     for (const [x, h] of st.pile.shake()) {
       acc += h * st.pile.colW;
@@ -230,9 +233,9 @@ export function snow(opts: SnowOptions = {}): SnowHandle {
       ctx.globalAlpha = 1;
       for (const s of current) {
         const st = piles.get(s.el)?.[s.line];
-        if (st && s.visible) drawPile(ctx, st.pile, s.x, s.y, s.w);
+        if (st && s.visible) drawPile(ctx, st.pile, s.x, s.y, s.w, o.outline);
       }
-      if (o.ground) drawPile(ctx, ground.pile, 0, stage.h + 2, stage.w);
+      if (o.ground) drawPile(ctx, ground.pile, 0, stage.h + 2, stage.w, o.outline);
     },
 
     down(x, y) {
@@ -275,7 +278,7 @@ export function snow(opts: SnowOptions = {}): SnowHandle {
 
 /** Draw one pile as soft, rounded snow caps sitting on the line y (one shape per run of snow). */
 let smooth = new Float32Array(0);
-export function drawPile(ctx: CanvasRenderingContext2D, pile: Pile, x: number, y: number, w: number) {
+export function drawPile(ctx: CanvasRenderingContext2D, pile: Pile, x: number, y: number, w: number, outline?: string) {
   const src = pile.h;
   const n = src.length;
   // Soften the heightmap for display (5-tap blur) so caps look puffy, not spiky.
@@ -313,6 +316,8 @@ export function drawPile(ctx: CanvasRenderingContext2D, pile: Pile, x: number, y
     }
     const x1 = x + b * cw;
     path.quadraticCurveTo(px, py, x1, y - h[b - 1] * 0.5);
+    // The outline follows the snow only, not the flat edge it rests on.
+    const top = outline ? new Path2D(path) : path;
     path.lineTo(x1, y);
     path.closePath();
     const g = ctx.createLinearGradient(0, y - max, 0, y);
@@ -321,8 +326,8 @@ export function drawPile(ctx: CanvasRenderingContext2D, pile: Pile, x: number, y
     g.addColorStop(1, '#c9d8ee');
     ctx.fillStyle = g;
     ctx.fill(path);
-    ctx.strokeStyle = 'rgba(255,255,255,0.9)';
-    ctx.lineWidth = 0.8;
-    ctx.stroke(path);
+    ctx.strokeStyle = outline ?? 'rgba(255,255,255,0.9)';
+    ctx.lineWidth = outline ? 1.3 : 0.8;
+    ctx.stroke(top);
   }
 }

@@ -5,7 +5,7 @@
  */
 import { SWEATER_PALETTES, inkFor } from '../sims/sweater';
 import { type CSSObject, toCss } from './css';
-import { garlandSvg, glowSvg, icicleSvg, noiseSvg, snowcapSvg, stitchSvg, svgUrl, crackleSvg } from './gen';
+import { checkSvg, mittenSvg, penLineSvg, garlandSvg, glowSvg, icicleSvg, noiseSvg, snowcapSvg, stitchSvg, svgUrl, crackleSvg } from './gen';
 
 function build(): { base: CSSObject; components: CSSObject } {
   const NOISE = svgUrl(noiseSvg());
@@ -15,6 +15,12 @@ function build(): { base: CSSObject; components: CSSObject } {
   const GARLAND = svgUrl(garlandSvg());
   const GLOW = svgUrl(glowSvg());
   const CRACKLE = svgUrl(crackleSvg());
+  const PEN = svgUrl(penLineSvg());
+  const BOX = svgUrl(checkSvg('box'));
+  const TICK = svgUrl(checkSvg('tick'));
+  const mitt = (m: 'open' | 'point' | 'grab') => svgUrl(mittenSvg(m, '#a93226', '#fff'));
+  /** The classic uneven radius: reads as hand-drawn before (or without) JS. */
+  const WOBBLE = '255px 15px 225px 15px/15px 225px 15px 255px';
 
   const RM = '@media (prefers-reduced-motion: reduce)';
   const FOCUS = { outline: '2px solid var(--wfx-focus)', outlineOffset: '3px' };
@@ -29,8 +35,8 @@ function build(): { base: CSSObject; components: CSSObject } {
   const KNIT_FALLBACK =
     'linear-gradient(135deg,rgba(255,255,255,.09) 25%,transparent 25%),linear-gradient(225deg,rgba(255,255,255,.09) 25%,transparent 25%),linear-gradient(315deg,rgba(0,0,0,.16) 25%,transparent 25%),linear-gradient(45deg,rgba(0,0,0,.16) 25%,transparent 25%)';
 
-  const BLOCK_TAGS = 'wfx-glass,wfx-knit,wfx-ice,wfx-icy,wfx-snowcap,wfx-lights,wfx-gift,wfx-scratch,wfx-progress,wfx-slider,wfx-divider';
-  const INLINE_TAGS = 'wfx-frozen,wfx-toggle,wfx-input';
+  const BLOCK_TAGS = 'wfx-glass,wfx-knit,wfx-ice,wfx-icy,wfx-snowcap,wfx-lights,wfx-gift,wfx-scratch,wfx-progress,wfx-slider,wfx-divider,wfx-sketch,wfx-tabs,wfx-snowman';
+  const INLINE_TAGS = 'wfx-frozen,wfx-toggle,wfx-input,wfx-sketch-button,wfx-check,wfx-mark,wfx-doodle';
 
   const base: CSSObject = {
     ':root': {
@@ -44,6 +50,7 @@ function build(): { base: CSSObject; components: CSSObject } {
       '--wfx-gold': '#e8b64c',
       '--wfx-focus': '#8fd0ff',
       '--wfx-radius': '16px',
+      '--wfx-accent': '#a93226',
     },
     [BLOCK_TAGS]: { display: 'block' },
     [INLINE_TAGS]: { display: 'inline-block' },
@@ -87,6 +94,9 @@ function build(): { base: CSSObject; components: CSSObject } {
       '100%': { transform: 'translate(40px,-150px) rotate(38deg)', opacity: '0' },
     },
     '@keyframes wfx-drop': { to: { transform: 'translateY(30px) scale(.92)', opacity: '0' } },
+    '@keyframes wfx-draw': { from: { strokeDashoffset: '1' }, to: { strokeDashoffset: '0' } },
+    '@keyframes wfx-settle': { from: { transform: 'translateY(-10px)', opacity: '0' }, to: { transform: 'none', opacity: '1' } },
+    '@keyframes wfx-rise': { from: { transform: 'translateY(12px)', opacity: '0' }, to: { transform: 'none', opacity: '1' } },
     '@keyframes wfx-shimmer': { to: { backgroundPosition: '200% 0,0 0' } },
   };
 
@@ -479,6 +489,13 @@ function build(): { base: CSSObject; components: CSSObject } {
         WebkitMask: `${ICICLES} 0 0/60px 100% repeat-x`,
         mask: `${ICICLES} 0 0/60px 100% repeat-x`,
       },
+      '&--pen': {
+        height: '10px',
+        color: 'inherit',
+        background: 'currentColor',
+        WebkitMask: `${PEN} 0 50%/240px 10px repeat-x`,
+        mask: `${PEN} 0 50%/240px 10px repeat-x`,
+      },
     },
 
     '.wfx-lights': {
@@ -680,7 +697,257 @@ function build(): { base: CSSObject; components: CSSObject } {
       '&:focus-visible > .wfx-globe__dome': { outline: '2px solid var(--wfx-focus)', outlineOffset: '4px' },
     },
 
+    /* ------------------------------------------------- tabs, modal, toast, cursor */
+    '.wfx-tabs': {
+      '--wfx-knit-bg': '#8f1a23',
+      '& > [role="tablist"]': { display: 'flex', flexWrap: 'wrap', gap: '4px', paddingInline: '12px' },
+      '& [role="tab"]': {
+        font: 'inherit',
+        fontWeight: '500',
+        color: 'inherit',
+        minHeight: '40px',
+        padding: '8px 16px 12px',
+        border: '0',
+        borderRadius: '10px 10px 0 0',
+        background: 'transparent',
+        cursor: 'pointer',
+        position: 'relative',
+        transition: 'background-color .15s,color .15s',
+      },
+      '& [role="tab"]:hover': { backgroundColor: 'color-mix(in srgb,currentColor 9%,transparent)' },
+      '& [role="tab"][aria-selected="true"]': {
+        color: '#fff7ea',
+        backgroundColor: 'var(--wfx-knit-bg)',
+        backgroundImage: KNIT_FALLBACK,
+        backgroundSize: '10px 12px',
+        textShadow: '0 1px 2px rgba(0,0,0,.45)',
+      },
+      // The ribbed hem joins the tab to its panel.
+      '& > [role="tabpanel"],& > [data-tab]': {
+        padding: '28px 20px 20px',
+        borderRadius: '10px',
+        border: '1px solid color-mix(in srgb,currentColor 18%,transparent)',
+        background:
+          'repeating-linear-gradient(90deg,rgba(0,0,0,.24) 0 3px,rgba(255,255,255,.1) 3px 6px) 0 0/100% 10px no-repeat,linear-gradient(var(--wfx-knit-bg),var(--wfx-knit-bg)) 0 0/100% 10px no-repeat',
+      },
+      '& > [role="tabpanel"][hidden]': { display: 'none' },
+      '& [role="tab"]:focus-visible': FOCUS,
+    },
+
+    '.wfx-modal': {
+      isolation: 'isolate',
+      boxSizing: 'border-box',
+      width: 'min(440px,calc(100vw - 32px))',
+      maxHeight: 'calc(100dvh - 32px)',
+      padding: '32px',
+      border: '1px solid rgba(255,255,255,.9)',
+      borderRadius: 'var(--wfx-radius)',
+      color: '#14242f',
+      background: `linear-gradient(160deg,rgba(250,253,255,.93),rgba(218,232,241,.9)),${NOISE}`,
+      boxShadow: 'inset 0 1px 0 #fff,0 24px 60px -20px rgba(10,25,40,.55)',
+      opacity: '0',
+      transform: 'translateY(10px)',
+      transition: 'opacity .2s ease-out,transform .2s ease-out,display .2s allow-discrete,overlay .2s allow-discrete',
+      '&[open]': { opacity: '1', transform: 'none' },
+      '@starting-style': { '&[open]': { opacity: '0', transform: 'translateY(10px)' } },
+      '&::backdrop': {
+        background: 'rgba(160,180,192,.35)',
+        WebkitBackdropFilter: 'blur(5px)',
+        backdropFilter: 'blur(5px)',
+      },
+      '& > .wfx-glass__frost': { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none', zIndex: '-1', filter: 'drop-shadow(0 0 1px rgba(80,130,165,.9))' },
+    },
+
+    '.wfx-toasts': {
+      position: 'fixed',
+      inset: 'auto 0 24px 0',
+      zIndex: '2147483001',
+      display: 'grid',
+      justifyItems: 'center',
+      gap: '20px',
+      width: 'auto',
+      height: 'auto',
+      margin: '0 auto',
+      padding: '16px',
+      border: '0',
+      background: 'none',
+      overflow: 'visible',
+      pointerEvents: 'none',
+    },
+    '.wfx-toast': {
+      position: 'relative',
+      display: 'flex',
+      alignItems: 'center',
+      gap: '12px',
+      maxWidth: 'min(420px,100%)',
+      minHeight: '44px',
+      boxSizing: 'border-box',
+      padding: '10px 16px',
+      borderRadius: '10px',
+      color: '#eef3f5',
+      background: '#1d2a33',
+      boxShadow: '0 8px 24px -8px rgba(10,20,30,.5)',
+      pointerEvents: 'auto',
+      animation: 'wfx-rise .22s ease-out',
+      '&::before': {
+        content: '""',
+        position: 'absolute',
+        left: '-4px',
+        right: '-4px',
+        bottom: 'calc(100% - 5px)',
+        height: '14px',
+        pointerEvents: 'none',
+        background: `var(--wfx-cap,${SNOWCAP}) 0 100%/100% 100% no-repeat`,
+      },
+      '&.is-leaving': { opacity: '0', transform: 'translateY(6px)', transition: 'opacity .2s ease-out,transform .2s ease-out' },
+      '& button': { font: 'inherit', fontWeight: '600', color: 'inherit', background: 'none', border: '0', minHeight: '40px', margin: '-8px -8px -8px 0', padding: '0 8px', textDecoration: 'underline', textUnderlineOffset: '3px', cursor: 'pointer' },
+      '& button:focus-visible': FOCUS,
+    },
+
+    '.wfx-mitten': {
+      cursor: `var(--wfx-cursor,${mitt('open')} 14 3),auto`,
+      '& :is(a,button,summary,label,select,[role="button"],[role="tab"],input[type="checkbox"],input[type="radio"],input[type="range"])': {
+        cursor: `var(--wfx-cursor-point,${mitt('point')} 14 3),pointer`,
+      },
+      '&:active,& :active': { cursor: `var(--wfx-cursor-grab,${mitt('grab')} 14 9),grabbing` },
+    },
+
+    /* ----------------------------------------------------------------- sketch */
+    '.wfx-sketch,.wfx-sketch-button': {
+      '--wfx-tint': 'color-mix(in srgb,currentColor 26%,transparent)',
+      position: 'relative',
+      isolation: 'isolate',
+      border: '1.6px solid var(--wfx-line,currentColor)',
+      borderRadius: WOBBLE,
+      '&.is-drawn': { borderColor: 'transparent' },
+      '& > .wfx-sketch__ink': { position: 'absolute', inset: '-1.6px', zIndex: '-1', pointerEvents: 'none' },
+      '& > .wfx-sketch__ink svg': { display: 'block', width: '100%', height: '100%', overflow: 'visible' },
+    },
+    '.wfx-sketch': { padding: '20px' },
+    '.wfx-sketch-button': {
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: '8px',
+      font: 'inherit',
+      fontWeight: '500',
+      lineHeight: '1.25',
+      minHeight: '44px',
+      padding: '8px 20px',
+      color: 'inherit',
+      background: 'none',
+      cursor: 'pointer',
+      transition: 'transform .12s ease-out',
+      '&:active': { transform: 'scale(.96)' },
+      '&:disabled': { opacity: '.5', cursor: 'not-allowed' },
+      '&:focus-visible': { outline: '2px solid currentColor', outlineOffset: '4px' },
+      // Shading fades in on hover, like filling a shape in with a pencil.
+      '&:not([data-fill="solid"]) > .wfx-sketch__ink path[stroke-width="1.2"]': { opacity: '.55', transition: 'opacity .15s' },
+      '&:hover > .wfx-sketch__ink path[stroke-width="1.2"]': { opacity: '1' },
+      '&--solid': { '--wfx-tint': 'var(--wfx-accent)', '--wfx-line': 'var(--wfx-accent)', color: '#fff', background: 'var(--wfx-accent)' },
+      '&--solid.is-drawn': { background: 'none' },
+    },
+    '.wfx-sketch-input': {
+      font: 'inherit',
+      color: 'inherit',
+      boxSizing: 'border-box',
+      minHeight: '44px',
+      padding: '8px 16px',
+      border: '1.6px solid currentColor',
+      borderRadius: WOBBLE,
+      background: 'transparent 0 0/100% 100% no-repeat border-box',
+      '&.is-drawn': { borderColor: 'transparent', borderRadius: '4px' },
+      '&::placeholder': { color: 'inherit', opacity: '.68' },
+      '&:focus': { outline: '2px solid var(--wfx-accent)', outlineOffset: '2px' },
+    },
+    '.wfx-check': {
+      appearance: 'none',
+      WebkitAppearance: 'none',
+      position: 'relative',
+      flex: 'none',
+      width: '1.5em',
+      height: '1.5em',
+      margin: '0',
+      fontSize: 'inherit',
+      color: 'inherit',
+      verticalAlign: 'middle',
+      cursor: 'pointer',
+      '&::before,&::after': { content: '""', position: 'absolute', inset: '0', background: 'currentColor', WebkitMask: `${BOX} center/100% 100% no-repeat`, mask: `${BOX} center/100% 100% no-repeat` },
+      '&::after': {
+        inset: '-.22em -.3em .16em .06em',
+        background: 'var(--wfx-accent)',
+        WebkitMaskImage: TICK,
+        maskImage: TICK,
+        clipPath: 'inset(-10% 100% -10% 0)',
+        transition: 'clip-path .18s ease-out',
+      },
+      '&:checked::after': { clipPath: 'inset(-10% -10% -10% 0)' },
+      '&:focus-visible': { outline: '2px solid currentColor', outlineOffset: '3px', borderRadius: '4px' },
+      '&:disabled': { opacity: '.5', cursor: 'not-allowed' },
+    },
+    '.wfx-sketch-progress': {
+      '--wfx-shade': 'repeating-linear-gradient(-52deg,var(--wfx-accent) 0 1.8px,transparent 1.8px 5.5px)',
+      appearance: 'none',
+      WebkitAppearance: 'none',
+      display: 'block',
+      boxSizing: 'border-box',
+      width: '100%',
+      height: '20px',
+      border: '1.6px solid currentColor',
+      borderRadius: WOBBLE,
+      overflow: 'hidden',
+      color: 'inherit',
+      background: 'none',
+      '&::-webkit-progress-bar': { background: 'transparent' },
+      '&::-webkit-progress-value': { background: 'var(--wfx-shade)', borderRight: '2px solid var(--wfx-accent)' },
+      '&::-moz-progress-bar': { background: 'var(--wfx-shade)', borderRight: '2px solid var(--wfx-accent)' },
+    },
+    '.wfx-mark': {
+      '--wfx-pen': 'var(--wfx-accent)',
+      position: 'relative',
+      display: 'inline-block',
+      isolation: 'isolate',
+      textDecoration: 'underline 2px var(--wfx-pen)',
+      '&.is-drawn': { textDecoration: 'none' },
+      '& > .wfx-mark__ink': { position: 'absolute', inset: '0', zIndex: '-1', pointerEvents: 'none' },
+      '& > .wfx-mark__ink svg': { display: 'block', overflow: 'visible' },
+      '& > .wfx-mark__ink path': { fill: 'none', stroke: 'var(--wfx-pen)', strokeLinecap: 'round', strokeLinejoin: 'round' },
+      '&[data-mark="highlight"]': { '--wfx-pen': 'rgba(247,214,110,.75)' },
+      '&.is-waiting > .wfx-mark__ink path': { opacity: '0' },
+      '&.is-drawing > .wfx-mark__ink path': { strokeDasharray: '1', animation: 'wfx-draw .7s ease-out both' },
+    },
+    '.wfx-doodle': { display: 'inline-block', width: 'var(--size,96px)', aspectRatio: '1', '& > svg': { display: 'block', width: '100%', height: '100%' } },
+
+    '.wfx-snowman': {
+      position: 'relative',
+      display: 'grid',
+      justifyItems: 'center',
+      width: 'var(--size,240px)',
+      maxWidth: '100%',
+      '& > svg': { display: 'block', width: '100%', height: 'auto', gridArea: '1/1', overflow: 'visible' },
+      '& [role="button"]': { cursor: 'pointer', outline: 'none' },
+      '& [role="button"]:focus-visible > rect': { stroke: 'currentColor', strokeWidth: '1.6', strokeDasharray: '4 4' },
+      '& .is-new': { animation: 'wfx-settle .28s ease-out' },
+      '& > .wfx-snowman__next': {
+        gridArea: '1/1',
+        alignSelf: 'start',
+        marginTop: '16px',
+        font: 'inherit',
+        fontWeight: '500',
+        color: 'inherit',
+        minHeight: '44px',
+        padding: '8px 16px',
+        border: '1.6px solid currentColor',
+        borderRadius: WOBBLE,
+        background: 'none',
+        cursor: 'pointer',
+      },
+      '& > .wfx-snowman__next:focus-visible': { outline: '2px solid currentColor', outlineOffset: '4px' },
+    },
+
     [RM]: {
+      '.wfx-mark.is-drawing > .wfx-mark__ink path,.wfx-snowman .is-new,.wfx-toast': { animation: 'none' },
+      '.wfx-modal,.wfx-check::after': { transition: 'none' },
       // Vendor pseudo-elements stay in their own rules: one unknown selector voids a whole list.
       '.wfx-progress::-webkit-progress-value': { animation: 'none' },
       '.wfx-progress::-moz-progress-bar': { animation: 'none' },

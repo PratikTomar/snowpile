@@ -26,6 +26,13 @@ import type { FrozenHandle, FrozenOptions } from '../ui/behaviors/frozen';
 import type { GiftHandle, GiftOptions } from '../ui/behaviors/gift';
 import type { GlobeHandle, GlobeOptions } from '../ui/behaviors/globe';
 import type { ScratchHandle, ScratchOptions } from '../ui/behaviors/scratch';
+import type { MittenOptions } from '../ui/behaviors/mitten';
+import type { ModalHandle, ModalOptions } from '../ui/behaviors/modal';
+import type { MarkOptions, SketchOptions } from '../ui/behaviors/sketch';
+import type { SnowmanHandle, SnowmanOptions } from '../ui/behaviors/snowman';
+import type { TabsHandle, TabsOptions } from '../ui/behaviors/tabs';
+import { type DoodleName, doodleSvg } from '../ui/doodles';
+import { type SnowmanLook, snowmanSvg } from '../ui/snowman';
 import type { GlassOptions } from '../ui/behaviors/glass';
 import type { KnitOptions } from '../ui/behaviors/knit';
 
@@ -191,7 +198,7 @@ export function LightsBorder({ as = 'div', position, className, ...rest }: Box &
 }
 
 /** An `<hr>` as a row of knit stitches, a candy stripe or icicles. */
-export function WinterDivider({ variant = 'knit', className, ...rest }: HTMLAttributes<HTMLHRElement> & { variant?: 'knit' | 'candy' | 'icicle' }) {
+export function WinterDivider({ variant = 'knit', className, ...rest }: HTMLAttributes<HTMLHRElement> & { variant?: 'knit' | 'candy' | 'icicle' | 'pen' }) {
   useStyles();
   return h('hr', { className: cx('wfx-divider', variant !== 'knit' && `wfx-divider--${variant}`, className), ...rest });
 }
@@ -273,4 +280,137 @@ export const SnowGlobe = forwardRef<GlobeHandle | null, SnowGlobeProps>(function
     h('div', { className: 'wfx-globe__base', 'aria-hidden': true }),
     h('span', { className: 'wfx-sr' }),
   );
+});
+
+/* ------------------------------------------------------- tabs, modal, cursor */
+
+export type KnitTabsProps = Omit<Box, 'as' | 'children' | 'onChange'> &
+  TabsOptions & { items: { label: ReactNode; content: ReactNode }[]; onChange?: (index: number) => void };
+
+/** Tabs with a knitted active tab and a ribbed hem. Arrow keys, Home and End work. */
+export const KnitTabs = forwardRef<TabsHandle | null, KnitTabsProps>(function KnitTabs({ items, selected = 0, label, onChange, className, ...rest }, ref) {
+  const [el, hd] = useBehavior<TabsHandle>('tabs', { selected, label }, [items.length, selected, label]);
+  useEvent(el, 'wfx:change', (e) => onChange?.((e as CustomEvent<{ index: number }>).detail.index));
+  useImperativeHandle(ref, () => ({
+    select: (i: number) => hd.current?.select(i),
+    get selected() {
+      return hd.current?.selected ?? selected;
+    },
+    destroy: () => hd.current?.destroy(),
+  }), []);
+  // The behaviour owns `hidden` and `aria-selected` after mount; these are the server's first paint.
+  const first = useRef(selected).current;
+  return h(
+    'div',
+    { ref: el, className: cx('wfx-tabs', className), ...rest },
+    h('div', { role: 'tablist', 'aria-label': label }, items.map((t, i) => h('button', { key: i, type: 'button', role: 'tab', 'aria-selected': i === first }, t.label))),
+    items.map((t, i) => h('div', { key: i, role: 'tabpanel', hidden: i !== first }, t.content)),
+  );
+});
+
+export type FrostedModalProps = Omit<Box, 'as'> & ModalOptions & { open?: boolean; onClose?: () => void };
+
+/** A frosted native `<dialog>`. Drive it with `open` / `onClose`, or with a ref. */
+export const FrostedModal = forwardRef<ModalHandle | null, FrostedModalProps>(function FrostedModal({ open, onClose, dismiss, frost, className, ...rest }, ref) {
+  const [el, hd] = useBehavior<ModalHandle>('modal', { dismiss, frost }, [dismiss, frost]);
+  useEvent(el, 'close', onClose);
+  useImperativeHandle(ref, () => ({ open: () => hd.current?.open(), close: (v?: string) => hd.current?.close(v), destroy: () => hd.current?.destroy() }), []);
+  useEffect(() => {
+    if (open !== undefined) open ? hd.current?.open() : hd.current?.close();
+  }, [open]);
+  return h('dialog', { ref: el, className: cx('wfx-modal', className), ...rest });
+});
+
+/** Turns the cursor over its children into a mitten. */
+export function MittenCursor({ as = 'div', color, cuff, className, ...rest }: Omit<Box, 'color'> & MittenOptions) {
+  const [ref] = useBehavior('mitten', { color, cuff }, [color, cuff]);
+  return h(as, { ref, className: cx('wfx-mitten', className), ...rest });
+}
+
+export { toast } from '../ui/toast';
+
+/* ------------------------------------------------------------------- sketch */
+
+const sketchDeps = (o: SketchOptions) => [o.shape, o.fill, o.gap, o.roughness, o.radius, o.width, o.redraw, o.seed];
+
+/** A box with a hand-drawn outline and optional shading. It redraws itself on hover. */
+export function Sketch({ as = 'div', shape, fill, gap, roughness, radius, width, redraw, seed, className, ...rest }: Box & SketchOptions) {
+  const o = { shape, fill, gap, roughness, radius, width, redraw, seed };
+  const [ref] = useBehavior('sketch', o, sketchDeps(o));
+  return h(as, { ref, className: cx('wfx-sketch', className), ...rest });
+}
+
+/** A hand-drawn button. `fill="solid"` makes it the primary one. */
+export const SketchButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement> & SketchOptions>(function SketchButton(
+  { shape, fill, gap, roughness, radius, width, redraw, seed, className, type = 'button', ...rest },
+  ref,
+) {
+  const o = { shape, fill, gap, roughness, radius, width, redraw, seed };
+  const [el] = useBehavior('sketch', o, sketchDeps(o));
+  useImperativeHandle(ref, () => el.current as HTMLButtonElement, []);
+  return h('button', { ref: el, type, 'data-fill': fill, className: cx('wfx-sketch-button', fill === 'solid' && 'wfx-sketch-button--solid', className), ...rest });
+});
+
+/** A hand-drawn text field. */
+export const SketchInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { roughness?: number; seed?: number }>(function SketchInput(
+  { roughness, seed, className, ...rest },
+  ref,
+) {
+  const [el] = useBehavior('sketch', { roughness, seed }, [roughness, seed]);
+  useImperativeHandle(ref, () => el.current as HTMLInputElement, []);
+  return h('input', { ref: el, className: cx('wfx-sketch-input', className), ...rest });
+});
+
+/** A hand-drawn checkbox or radio button. Native underneath. */
+export const SketchCheck = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { type?: 'checkbox' | 'radio' }>(function SketchCheck(
+  { type = 'checkbox', className, ...rest },
+  ref,
+) {
+  useStyles();
+  return h('input', { ref, type, className: cx('wfx-check', className), ...rest });
+});
+
+/** A native `<progress>` shaded in with a pencil. */
+export const SketchProgress = forwardRef<HTMLProgressElement, ProgressHTMLAttributes<HTMLProgressElement>>(function SketchProgress({ className, ...rest }, ref) {
+  useStyles();
+  return h('progress', { ref, className: cx('wfx-sketch-progress', className), ...rest });
+});
+
+/** Underline, circle, box, highlight, strike or bracket a few words with a pen. */
+export function Mark({ as = 'span', type = 'underline', animate, seed, className, ...rest }: Box & MarkOptions) {
+  const [ref] = useBehavior('mark', { type, animate, seed }, [type, animate, seed]);
+  return h(as, { ref, 'data-mark': type, className: cx('wfx-mark', className), ...rest });
+}
+
+/** A small winter drawing. Purely decorative unless you give it an `aria-label`. */
+export function Doodle({ name, size, roughness, seed, className, style, ...rest }: Omit<Box, 'as' | 'children'> & { name: DoodleName; size?: number | string; roughness?: number; seed?: number }) {
+  const [ref] = useBehavior('doodle', { name, roughness, seed }, [name, roughness, seed]);
+  const st = (size !== undefined ? { ...style, '--size': typeof size === 'number' ? `${size}px` : size } : style) as CSSProperties;
+  return h('span', { ref, className: cx('wfx-doodle', className), style: st, role: rest['aria-label'] ? 'img' : undefined, ...rest, dangerouslySetInnerHTML: { __html: doodleSvg(name, { roughness, seed }) } });
+}
+
+export type SnowmanProps = Omit<Box, 'as' | 'children' | 'onChange'> & SnowmanOptions & { size?: number | string; onChange?: (look: SnowmanLook) => void };
+
+/** A snowman to build and dress. Click a part to change it. */
+export const Snowman = forwardRef<SnowmanHandle | null, SnowmanProps>(function Snowman(
+  { hat, nose, scarf, arms, buttons, build, seed, size, onChange, className, style, ...rest },
+  ref,
+) {
+  const o = { hat, nose, scarf, arms, buttons, build, seed };
+  const [el, hd] = useBehavior<SnowmanHandle>('snowman', o, Object.values(o));
+  useEvent(el, 'wfx:change', (e) => onChange?.((e as CustomEvent<SnowmanLook>).detail));
+  useImperativeHandle(ref, () => ({
+    get value() {
+      return hd.current!.value;
+    },
+    set: (l: Partial<SnowmanLook>) => hd.current?.set(l),
+    reset: () => hd.current?.reset(),
+    shuffle: () => hd.current?.shuffle(),
+    svg: () => hd.current?.svg() ?? '',
+    destroy: () => hd.current?.destroy(),
+  }), []);
+  const st = (size !== undefined ? { ...style, '--size': typeof size === 'number' ? `${size}px` : size } : style) as CSSProperties;
+  // React never touches the inside again: the markup string only changes with the props.
+  const look = Object.fromEntries(Object.entries({ hat, nose, scarf, arms, buttons }).filter(([, v]) => v)) as Partial<SnowmanLook>;
+  return h('div', { ref: el, className: cx('wfx-snowman', className), style: st, ...rest, dangerouslySetInnerHTML: { __html: snowmanSvg({ ...look, seed, balls: build ? 0 : 3 }) } });
 });

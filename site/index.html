@@ -4,146 +4,147 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>snowpile: let it snow on your actual website</title>
-    <meta name="description" content="Physics winter effects for the web, React and your terminal. Snow that piles up on your headings, icicles, string lights, a crackling fire, fireworks and a New Year countdown." />
+    <meta name="description" content="Snow that lands on your headings and buttons and piles up. Winter effects and hand-drawn UI components for the web, React and your terminal." />
+    <meta name="theme-color" content="#b8c4ca" />
     <link rel="canonical" href="https://snowpile.vercel.app/" />
     <meta property="og:title" content="snowpile: let it snow on your actual website" />
     <meta property="og:url" content="https://snowpile.vercel.app/" />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄</text></svg>" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect y='11' width='32' height='21' rx='4' fill='%231d2a33'/><path d='M0 17V13Q3 6 9 8 14 1 20 6 28 3 32 12V17Q26 21 21 17 15 22 10 17 4 20 0 17Z' fill='%23fff' stroke='%231d2a33' stroke-width='1.5'/></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=Shantell+Sans:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <nav class="nav" id="nav">
-      <a class="brand" href="#top">snow<span>pile</span></a>
-      <div class="links">
-        <a href="#effects">Effects</a>
-        <a href="#ui">UI</a>
-        <a href="#terminal">Terminal</a>
-        <a href="#sweater">Sweater</a>
-        <a href="#nye">New Year</a>
-        <a href="https://github.com/PratikTomar/snowpile" class="gh">GitHub</a>
-      </div>
-    </nav>
-
     <header class="hero" id="top">
-      <p class="eyebrow">snowpile · physics winter effects</p>
-      <h1 id="hero-title">Let it snow on your <em>actual</em> website.</h1>
-      <p class="lede">
-        Snow that lands on your headings and buttons and piles up. Your cursor melts it, and a click knocks it off. There are also icicles, string lights, a crackling fire, frost and fireworks. It works on the web, in React and in your terminal.
-      </p>
-      <div class="cta">
-        <button class="btn primary" data-copy="npm i snowpile">npm i snowpile <span class="copy">copy</span></button>
-        <button class="btn" data-copy="npx snowpile">npx snowpile <span class="copy">copy</span></button>
+      <nav class="nav" id="nav">
+        <a class="brand" href="#top">snowpile</a>
+        <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+        <div class="links" id="links">
+          <a href="#effects">Effects</a>
+          <a href="#ui">Components</a>
+          <a href="#terminal">Terminal</a>
+          <a href="#sweater">Sweater</a>
+          <a href="#nye">New Year</a>
+          <a href="https://github.com/PratikTomar/snowpile" class="gh">GitHub</a>
+        </div>
+      </nav>
+      <div class="hero-copy">
+        <h1 id="hero-title">Let it snow on your actual website</h1>
+        <p class="lede">Real snow for the headings, buttons and cards you already have. It lands, piles up, melts under the cursor and falls off when you click.</p>
+        <div class="cta">
+          <button class="wfx-sketch-button wfx-sketch-button--solid" data-fill="solid" data-copy="npm i snowpile"><code>npm i snowpile</code><span>Copy</span></button>
+          <button class="wfx-sketch-button" data-copy="npx snowpile"><code>npx snowpile</code><span>Copy</span></button>
+        </div>
       </div>
-      <p class="hint">Hover the heading to melt the snow. Click it to knock the snow off.</p>
+      <div class="scene" id="scene"></div>
+      <p class="note note-roof" aria-hidden="true">
+        click the roof
+        <svg viewBox="0 0 120 60" width="120" height="60"><path d="M4 14C40 2 82 8 108 44M108 44 104 26M108 44 91 38" /></svg>
+      </p>
     </header>
 
-    <section class="install" id="install">
-      <article class="code-card" data-winter-catch>
-        <h3>Script tag</h3>
-        <pre><code>&lt;script src="https://unpkg.com/snowpile"
-  data-effects="snow,lights"&gt;&lt;/script&gt;</code></pre>
-      </article>
-      <article class="code-card" data-winter-catch>
-        <h3>JavaScript</h3>
-        <pre><code>import { snow } from 'snowpile'
-
-snow({ accumulate: 'h1, button' })</code></pre>
-      </article>
-      <article class="code-card" data-winter-catch>
-        <h3>React</h3>
-        <pre><code>import { Snow } from 'snowpile/react'
-
-&lt;Snow accumulate="h1, .card" /&gt;</code></pre>
-      </article>
-    </section>
-
-    <section class="effects" id="effects">
-      <h2>Eight effects. One tiny overlay.</h2>
-      <p class="sub">Every effect shares one click-through canvas and one animation loop. No dependencies, and it respects <code>prefers-reduced-motion</code>.</p>
-      <div class="grid" id="effect-grid"></div>
-    </section>
-
-    <section class="ui-sec" id="ui">
-      <div class="ui-head">
+    <main>
+      <section class="install" id="install">
         <div>
-          <p class="eyebrow">new in 0.2 · winter UI</p>
-          <h2>Winter UI components.</h2>
-          <p class="sub">Frosted glass, knit cards, frozen buttons, gift boxes and snow globes. They are plain CSS classes with optional live JS, and also work as React components, custom elements and a Tailwind plugin. Forms stay native and nothing needs a dependency.</p>
+          <h2>One line, then it snows</h2>
+          <p class="sub">Paste the script tag into any page, or call it from your own code. No dependencies either way.</p>
         </div>
-        <div class="ui-theme" id="ui-theme" role="group" aria-label="Background">
-          <button data-theme="dark" aria-pressed="true">Night</button>
-          <button data-theme="light" aria-pressed="false">Snow day</button>
-        </div>
-      </div>
-      <div class="ui-install">
-        <code>import 'snowpile/ui.css'</code>
-        <code>import { enhance } from 'snowpile/ui'</code>
-        <code>import 'snowpile/elements'</code>
-        <code>@plugin "snowpile/tailwind";</code>
-      </div>
-      <div class="ui-grid" id="ui-grid"></div>
-    </section>
+        <div class="wfx-tabs" data-label="Install">
+          <div data-tab="Script tag"><pre><code>&lt;script src="https://unpkg.com/snowpile"
+        data-effects="snow,lights"&gt;&lt;/script&gt;</code></pre></div>
+          <div data-tab="JavaScript"><pre><code>import { snow } from 'snowpile'
 
-    <section class="terminal-sec" id="terminal">
-      <h2>…and in your terminal.</h2>
-      <p class="sub">The same physics, drawn with half-block pixels in truecolor. Try <code>npx snowpile snow --text "Happy 2027"</code>.</p>
-      <div class="term" data-winter-catch>
-        <div class="term-bar">
-          <i></i><i></i><i></i>
+snow({ accumulate: 'h1, button' })</code></pre></div>
+          <div data-tab="React"><pre><code>import { Snow } from 'snowpile/react'
+
+&lt;Snow accumulate="h1, .card" /&gt;</code></pre></div>
+        </div>
+      </section>
+
+      <section class="effects" id="effects">
+        <div class="fx-side">
+          <h2>Ten effects on one canvas</h2>
+          <p class="sub">They share a single click-through overlay and one animation loop. Tick one to start it on this page. If a visitor prefers reduced motion, everything slows down.</p>
+          <fieldset class="tune" id="tune">
+            <legend>Tune the snow</legend>
+            <label>Density <input type="range" id="c-density" min="20" max="600" value="200" /></label>
+            <label>Wind <input type="range" id="c-wind" min="-160" max="160" value="0" /></label>
+            <label>Pile-up speed <input type="range" id="c-rate" min="0.5" max="8" step="0.5" value="2" /></label>
+            <label>Flake speed <input type="range" id="c-speed" min="20" max="200" value="70" /></label>
+            <div class="row">
+              <button class="wfx-sketch-button small" id="c-shake">Shake all</button>
+              <button class="wfx-sketch-button small" id="c-clear">Clear</button>
+              <button class="wfx-sketch-button small" id="c-blizzard" aria-pressed="false">Blizzard</button>
+            </div>
+          </fieldset>
+        </div>
+        <ul class="fx-list" id="effect-grid"></ul>
+      </section>
+
+      <section class="ui-sec" id="ui">
+        <div class="ui-inner">
+          <div class="ui-head">
+            <div>
+              <h2>Components from the cold</h2>
+              <p class="sub">Everything here is live. Each one is a CSS class with optional JavaScript, and also a React component, a custom element and a Tailwind class. Form controls stay native.</p>
+            </div>
+            <div class="ui-switches">
+              <div class="seg" id="ui-lang" role="group" aria-label="Code examples"></div>
+              <div class="seg" id="ui-theme" role="group" aria-label="Background">
+                <button data-theme="light" aria-pressed="true">Paper</button>
+                <button data-theme="dark" aria-pressed="false">Night</button>
+              </div>
+            </div>
+          </div>
+          <pre class="ui-setup"><code id="ui-setup"></code></pre>
+          <div id="ui-grid"></div>
+        </div>
+      </section>
+
+      <section class="terminal-sec" id="terminal">
+        <div class="terminal-copy">
+          <h2>The same snow in your terminal</h2>
+          <p class="sub">Half-block pixels in truecolor, running the same physics. Click the screen to knock the snow off.</p>
+        </div>
+        <div class="term" data-winter-catch>
           <div class="term-tabs" id="term-tabs"></div>
+          <canvas id="term-canvas" aria-label="Terminal preview"></canvas>
+          <div class="term-cmd" id="term-cmd"></div>
         </div>
-        <canvas id="term-canvas"></canvas>
-        <div class="term-cmd" id="term-cmd"></div>
-      </div>
-    </section>
+      </section>
 
-    <section class="sweater-sec" id="sweater">
-      <div class="sweater-copy">
-        <h2>Knit your name into a sweater.</h2>
-        <p class="sub">A fair-isle pattern generator that you control with a seed. You can use it as a background, export it as a PNG, or print it in your terminal with <code>npx snowpile sweater --name you</code>.</p>
-        <label class="field">Name <input id="sw-name" maxlength="14" value="Merry" /></label>
-        <div class="row" id="sw-palettes"></div>
-        <div class="row">
-          <button class="btn small" id="sw-shuffle">Shuffle motifs</button>
-          <button class="btn small" id="sw-download">Download PNG</button>
-          <button class="btn small" id="sw-wear">Wear it (footer)</button>
+      <section class="sweater-sec" id="sweater">
+        <div class="sweater-copy">
+          <h2>Knit your name into a sweater</h2>
+          <p class="sub">A fair-isle pattern generator. Use the result as a background, save it as a PNG, or print it with <code>npx snowpile sweater --name you</code>.</p>
+          <label class="field">Name <input id="sw-name" class="wfx-sketch-input" maxlength="14" value="Merry" /></label>
+          <div class="row" id="sw-palettes" role="group" aria-label="Palette"></div>
+          <div class="row">
+            <button class="wfx-sketch-button small" id="sw-shuffle">Shuffle motifs</button>
+            <button class="wfx-sketch-button small" id="sw-download">Download PNG</button>
+            <button class="wfx-sketch-button small" id="sw-wear" aria-pressed="false">Wear it on the footer</button>
+          </div>
         </div>
-      </div>
-      <div class="sweater-preview"><canvas id="sw-canvas"></canvas></div>
-    </section>
+        <div class="sweater-preview" data-winter-catch><canvas id="sw-canvas" aria-label="Sweater preview"></canvas></div>
+      </section>
+    </main>
 
-    <section class="nye" id="nye">
-      <p class="eyebrow">Countdown to 2027</p>
-      <div class="clock" id="clock" data-winter-catch>00:00:00</div>
-      <div class="cta">
-        <button class="btn primary" id="midnight">Preview midnight</button>
-        <button class="btn" id="launch">Launch a rocket</button>
-      </div>
-      <p class="hint">Fireworks are pooled: thousands of sparks and zero garbage.</p>
-    </section>
-
-    <footer class="footer" id="footer">
-      <p id="footer-note">Made for the cozy season. MIT licensed. Hover the fire to fan it, and click it for sparks.</p>
-    </footer>
-
-    <aside class="panel" id="panel">
-      <button class="panel-toggle" id="panel-toggle">❄ Controls</button>
-      <div class="panel-body">
-        <label>Density <input type="range" id="c-density" min="20" max="600" value="200" /></label>
-        <label>Wind <input type="range" id="c-wind" min="-160" max="160" value="0" /></label>
-        <label>Pile-up speed <input type="range" id="c-rate" min="0.5" max="8" step="0.5" value="2" /></label>
-        <label>Flake speed <input type="range" id="c-speed" min="20" max="200" value="70" /></label>
-        <div class="row">
-          <button class="btn small" id="c-shake">Shake all</button>
-          <button class="btn small" id="c-clear">Clear</button>
-          <button class="btn small" id="c-blizzard">Blizzard</button>
+    <div class="night">
+      <div class="horizon" id="horizon"></div>
+      <section class="nye" id="nye">
+        <h2>Countdown to 2027</h2>
+        <div class="clock" id="clock" data-winter-catch>00:00:00</div>
+        <div class="cta">
+          <button class="wfx-sketch-button wfx-sketch-button--solid" data-fill="solid" id="midnight">Preview midnight</button>
+          <button class="wfx-sketch-button" id="launch">Launch a rocket</button>
         </div>
-      </div>
-    </aside>
+      </section>
+      <footer class="footer" id="footer">
+        <p id="footer-note">MIT licensed. Hover the fire to fan it, click it for sparks.</p>
+      </footer>
+    </div>
 
     <script type="module" src="./main.ts"></script>
   </body>

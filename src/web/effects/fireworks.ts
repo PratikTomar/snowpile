@@ -52,7 +52,9 @@ export function fireworks(opts: FireworksOptions = {}): FireworksHandle {
         acc--;
         launch();
       }
+      const up = sim.rockets.length;
       sim.step(dt);
+      if (sim.rockets.length < up) document.dispatchEvent(new CustomEvent('snowpile:burst'));
     },
     draw(ctx) {
       ctx.globalCompositeOperation = 'lighter';

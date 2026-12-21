@@ -1,7 +1,7 @@
 /**
  * Script-tag build. Drop in one line:
  *   <script src="https://unpkg.com/snowpile" data-effects="snow,lights"></script>
- * Attributes: data-effects (comma list: snow, icicles, lights, fire, fireworks, frost),
+ * Attributes: data-effects (comma list: snow, icicles, lights, fire, fireworks, frost, aurora),
  * data-catch (selector snow piles on), data-icicles, data-lights (selectors),
  * data-auto="false" to only expose window.Snowpile.
  */
@@ -23,6 +23,7 @@ if (typeof document !== 'undefined') {
         fire: has('fire') && {},
         fireworks: has('fireworks') && { auto: Number(d.auto) || 0 },
         frost: has('frost') && {},
+        aurora: has('aurora') && {},
       };
       (window as unknown as { snowpile: Snowpile.WinterHandle }).snowpile = Snowpile.winter(opts);
     };

@@ -4,6 +4,8 @@ import { type LightsHandle, type LightsOptions, lights } from './web/effects/lig
 import { type FireplaceHandle, type FireplaceOptions, fireplace } from './web/effects/fire';
 import { type FireworksHandle, type FireworksOptions, fireworks } from './web/effects/fireworks';
 import { type FrostHandle, type FrostOptions, frost } from './web/effects/frost';
+import { type AuroraOptions, aurora } from './web/effects/aurora';
+import type { Handle } from './web/stage';
 
 export { snow, drawPile, type SnowOptions, type SnowHandle } from './web/effects/snow';
 export { icicles, type IciclesOptions, type IciclesHandle } from './web/effects/icicles';
@@ -11,6 +13,8 @@ export { lights, type LightsOptions, type LightsHandle } from './web/effects/lig
 export { fireplace, type FireplaceOptions, type FireplaceHandle } from './web/effects/fire';
 export { fireworks, type FireworksOptions, type FireworksHandle } from './web/effects/fireworks';
 export { frost, type FrostOptions, type FrostHandle } from './web/effects/frost';
+export { aurora, type AuroraOptions } from './web/effects/aurora';
+export { sound, type SoundOptions, type SoundHandle, type SoundName } from './web/sound';
 export { countdown, type CountdownOptions, type CountdownHandle } from './web/effects/countdown';
 export { sweater, sweaterCanvas, drawKnit, type SweaterRenderOptions, type SweaterHandle } from './web/effects/sweater';
 export { setZIndex, type Handle, type Stage, type Effect } from './web/stage';
@@ -27,6 +31,7 @@ export interface WinterOptions {
   fire?: boolean | FireplaceOptions;
   fireworks?: boolean | FireworksOptions;
   frost?: boolean | FrostOptions;
+  aurora?: boolean | AuroraOptions;
 }
 
 export interface WinterHandle {
@@ -36,6 +41,7 @@ export interface WinterHandle {
   fire?: FireplaceHandle;
   fireworks?: FireworksHandle;
   frost?: FrostHandle;
+  aurora?: Handle;
   pause(): void;
   resume(): void;
   destroy(): void;
@@ -57,7 +63,9 @@ export function winter(opts: WinterOptions = { snow: true }): WinterHandle {
     fire: on(opts.fire),
     fireworks: on(opts.fireworks),
     frost: on(opts.frost),
+    aurora: on(opts.aurora),
   };
+  if (o.aurora) h.aurora = aurora(o.aurora);
   if (o.fire) h.fire = fireplace(o.fire);
   if (o.fireworks) h.fireworks = fireworks(o.fireworks);
   if (o.icicles) h.icicles = icicles(o.icicles);
@@ -65,7 +73,7 @@ export function winter(opts: WinterOptions = { snow: true }): WinterHandle {
   if (o.lights) h.lights = lights(o.lights);
   if (o.frost) h.frost = frost(o.frost);
   function each(fn: (x: { pause(): void; resume(): void; destroy(): void }) => void) {
-    for (const k of ['snow', 'icicles', 'lights', 'fire', 'fireworks', 'frost'] as const) {
+    for (const k of ['snow', 'icicles', 'lights', 'fire', 'fireworks', 'frost', 'aurora'] as const) {
       const x = h[k];
       if (x) fn(x);
     }

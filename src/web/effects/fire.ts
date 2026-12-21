@@ -83,13 +83,17 @@ export function fireplace(opts: FireplaceOptions = {}): FireplaceHandle {
       const { x, y, w, h } = rect;
       if (opts.glow !== false) {
         const flick = 0.85 + 0.15 * Math.sin(t * 9) * Math.sin(t * 5.3);
-        const g = ctx.createRadialGradient(x + w / 2, y + h, 0, x + w / 2, y + h, Math.max(w * 0.6, h * 2.4));
+        // An ellipse, so wide fires fade out upwards too instead of ending in a line.
+        ctx.save();
+        ctx.translate(x + w / 2, y + h);
+        ctx.scale(Math.max(w * 0.6, h), h * 2.8);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
         g.addColorStop(0, `rgba(255,140,40,${0.28 * flick})`);
         g.addColorStop(1, 'rgba(255,90,20,0)');
         ctx.fillStyle = g;
         ctx.globalCompositeOperation = 'lighter';
-        ctx.fillRect(x - w * 0.3, y - h * 2.4, w * 1.6, h * 3.4);
-        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillRect(-1, -1, 2, 1);
+        ctx.restore();
       }
       ctx.imageSmoothingEnabled = opts.look === 'soft';
       ctx.drawImage(buf, x, y, w, h);

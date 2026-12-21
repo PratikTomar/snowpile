@@ -13,6 +13,15 @@ export { icy, snowcap, type IcyOptions, type SnowcapOptions } from './behaviors/
 export { scratch, type ScratchOptions, type ScratchHandle } from './behaviors/scratch';
 export { gift, type GiftOptions, type GiftHandle } from './behaviors/gift';
 export { globe, type GlobeOptions, type GlobeHandle } from './behaviors/globe';
+export { tabs, type TabsOptions, type TabsHandle } from './behaviors/tabs';
+export { modal, type ModalOptions, type ModalHandle } from './behaviors/modal';
+export { toast, type ToastOptions, type ToastHandle } from './toast';
+export { mitten, type MittenOptions } from './behaviors/mitten';
+export { sketch, mark, doodle, type SketchOptions, type MarkOptions, type MarkType } from './behaviors/sketch';
+export { snowman, type SnowmanOptions, type SnowmanHandle } from './behaviors/snowman';
+export { snowmanSvg, SNOWMAN_PARTS, type SnowmanLook, type SnowmanPart } from './snowman';
+export { doodleSvg, DOODLES, type DoodleName } from './doodles';
+export { sketchpad, type Sketchpad, type InkStyle, type RoughFill, type RoughOptions, type Point } from '../core/rough';
 export type { Behavior } from './behaviors/util';
 export { crackPaths, icicleRow, snowcapPath, Coverage } from './gen';
 export { inkFor } from '../sims/sweater';

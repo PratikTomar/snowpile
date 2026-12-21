@@ -81,7 +81,7 @@ export function mountTerminal(canvas: HTMLCanvasElement, tabs: HTMLElement, cmd:
     sctx.putImageData(img, 0, 0);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(small, 0, 0, canvas.width, canvas.height);
-    ctx.font = `${S * 2 - 1}px JetBrains Mono, monospace`;
+    ctx.font = `${S * 2 - 1}px ui-monospace, Consolas, monospace`;
     ctx.textBaseline = 'top';
     for (const l of buf.labels) {
       ctx.fillStyle = `rgb(${l.fg >> 16},${(l.fg >> 8) & 255},${l.fg & 255})`;

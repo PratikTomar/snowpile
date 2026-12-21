@@ -3,6 +3,7 @@
  * returns path data or SVG strings, so it runs (and is tested) anywhere.
  */
 import { type Rng, createRng, range } from '../core/rng';
+import { roughCurve, roughLine, roughRect } from '../core/rough';
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
@@ -125,6 +126,33 @@ export const stitchSvg = () =>
     14,
     '<ellipse cx="3.7" cy="7" rx="2.3" ry="5.4" transform="rotate(-28 3.7 7)"/><ellipse cx="8.3" cy="7" rx="2.3" ry="5.4" transform="rotate(28 8.3 7)"/>',
   );
+
+const pen = (d: string, w = 1.8) => `<path d="${d}" fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+/** Hand-drawn checkbox and radio outlines, a tick and a dot. Used as masks. */
+export const checkSvg = (kind: 'box' | 'tick') => {
+  const rng = createRng(kind === 'box' ? 4 : 9);
+  return svg(24, 24, kind === 'box' ? pen(roughRect(rng, 3, 3, 18, 18, { radius: 2 }).stroke) : pen(roughCurve(rng, [[5, 12], [10, 18], [21, 3]]), 2.6));
+};
+
+/** A pen line that tiles along dividers: both ends sit at the same height. */
+export const penLineSvg = () => {
+  const rng = createRng(12);
+  const wave = (y: number) => roughCurve(rng, [[0, y], [60, y - 1.4], [120, y + 1.2], [180, y - 1], [240, y]], { passes: 1, roughness: 0 });
+  return svg(240, 10, pen(wave(5)) + pen(wave(6), 1) + pen(roughLine(rng, 40, 4, 200, 6, { passes: 1 }), 0.8));
+};
+
+/** A 32px mitten: `open`, `point` (with little movement lines) or `grab`. */
+export function mittenSvg(mode: 'open' | 'point' | 'grab', color: string, cuff: string): string {
+  const top = mode === 'grab' ? 13 : 9;
+  const line = ' stroke="#1d2a33" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
+  const body =
+    `<path d="M11 24V${top}a5.5 5.5 0 0 1 11 0V24z" fill="${color}"${line}/>` +
+    (mode === 'grab' ? `<path d="M11 19q5-4 8 0" fill="none"${line}/>` : `<path d="M11.4 17 8 13.6a2.5 2.5 0 0 0-3.7 3.4l6.9 7z" fill="${color}"${line}/>`) +
+    `<rect x="9.5" y="22.5" width="14" height="6" rx="2" fill="${cuff}"${line}/>`;
+  const ticks = mode === 'point' ? `<path d="M20 4l1.5-2.5M24 7l3-1.5" fill="none"${line}/>` : '';
+  return svg(32, 32, `<g transform="rotate(-14 16 16)">${body}${ticks}</g>`);
+}
 
 const BULBS = ['#ff5a5f', '#ffd166', '#5ee07a', '#5ab8ff'];
 

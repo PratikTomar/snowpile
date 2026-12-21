@@ -73,6 +73,11 @@ const copy = (names: string[]) => (inner: HTMLElement, host: HTMLElement) => {
   if (label) inner.setAttribute('aria-label', label);
 };
 
+const sized = (el: HTMLElement) => {
+  const s = el.getAttribute('size');
+  if (s) el.style.setProperty('--size', /^\d+$/.test(s) ? `${s}px` : s);
+};
+
 /** Register the `<wfx-*>` custom elements (safe to call more than once, and on the server). */
 export function defineElements(): void {
   if (typeof customElements === 'undefined') return;
@@ -86,9 +91,20 @@ export function defineElements(): void {
     'wfx-divider': surface('wfx-divider', undefined, 'variant', (el) => el.setAttribute('role', 'separator')),
     'wfx-gift': surface('wfx-gift', 'gift'),
     'wfx-scratch': surface('wfx-scratch', 'scratch'),
-    'wfx-globe': surface('wfx-globe', 'globe', undefined, (el) => {
-      const s = el.getAttribute('size');
-      if (s) el.style.setProperty('--size', /^\d+$/.test(s) ? `${s}px` : s);
+    'wfx-globe': surface('wfx-globe', 'globe', undefined, sized),
+    'wfx-tabs': surface('wfx-tabs', 'tabs'),
+    'wfx-sketch': surface('wfx-sketch', 'sketch'),
+    'wfx-mark': surface('wfx-mark', 'mark', undefined, (el) => el.setAttribute('data-mark', el.getAttribute('type') ?? 'underline')),
+    'wfx-doodle': surface('wfx-doodle', 'doodle', undefined, sized),
+    'wfx-snowman': surface('wfx-snowman', 'snowman', undefined, sized),
+    'wfx-sketch-button': control('wfx-sketch-button', 'button', (b, h) => {
+      (b as HTMLButtonElement).type = (h.getAttribute('type') as 'button') || 'button';
+      if (h.getAttribute('fill') === 'solid') b.classList.add('wfx-sketch-button--solid');
+      copy(['name', 'value', 'disabled'])(b, h);
+    }, 'sketch'),
+    'wfx-check': control('wfx-check', 'input', (i, h) => {
+      (i as HTMLInputElement).type = h.getAttribute('type') === 'radio' ? 'radio' : 'checkbox';
+      copy(['name', 'value', 'checked', 'disabled', 'required'])(i, h);
     }),
     'wfx-frozen': control('wfx-frozen', 'button', (b, h) => {
       (b as HTMLButtonElement).type = (h.getAttribute('type') as 'button') || 'button';
