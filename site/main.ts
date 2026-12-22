@@ -188,6 +188,25 @@ $('#midnight').addEventListener('click', () => {
 
 // ---- winter UI ---------------------------------------------------------------
 mountUi($('#ui-grid'), $('#ui'), $('#ui-theme'), $('#ui-lang'), $('#ui-setup'));
+
+document.querySelectorAll<HTMLPreElement>('main pre').forEach((pre) => {
+  pre.classList.add('code-block');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'copy-code';
+  btn.textContent = 'Copy';
+  btn.addEventListener('click', () => {
+    const text = (pre.querySelector('code') ?? pre).textContent ?? '';
+    navigator.clipboard?.writeText(text.trim()).then(
+      () => {
+        btn.textContent = 'Copied';
+        setTimeout(() => (btn.textContent = 'Copy'), 1600);
+      },
+      () => toast('Could not copy. Select the text instead'),
+    );
+  });
+  pre.appendChild(btn);
+});
 enhance(document);
 
 // ---- terminal preview ---------------------------------------------------------

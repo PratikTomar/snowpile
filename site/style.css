@@ -74,6 +74,46 @@ pre {
   overflow-wrap: anywhere;
 }
 
+/* Code you can copy: a quiet panel with a button in its corner. */
+.code-block {
+  position: relative;
+  padding: 16px 104px 16px 16px;
+  border-radius: 8px;
+  background: var(--paper-up);
+}
+
+.copy-code {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-height: 36px;
+  min-width: 80px;
+  padding: 4px 12px;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  background: var(--paper);
+  color: inherit;
+  font: 500 13px/20px var(--sans);
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease), transform 0.15s var(--ease);
+}
+
+.copy-code:hover {
+  background: var(--up, var(--paper-up));
+}
+
+.copy-code:active {
+  transform: scale(0.96);
+}
+
+.ui-sec.dark .code-block {
+  background: #1c2831;
+}
+
+.ui-sec.dark .copy-code {
+  background: var(--night);
+}
+
 a {
   color: inherit;
 }
